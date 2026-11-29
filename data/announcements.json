@@ -1,6 +1,19 @@
 {
-  "lastUpdated": "2026-11-26",
+  "lastUpdated": "2026-11-29",
   "announcements": [
+    {
+      "id": "2026-11-29-official-1004410-data-update-event-preview",
+      "date": "2026-11-29",
+      "type": "game",
+      "title": "Data Update & Event Preview",
+      "summary": "Thank you for playing KAIJU NO. 8 THE GAME. A data update is scheduled for the following time: 2026-12-01T03:00:00Z This data update includes the following content: Event Overview ■ New Gacha Scheduled to start: 2026-12-01T03:00:00Z For more details, please check our official X (",
+      "link": "https://info.kj8-thegame.com/news/1004410?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004410?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "image": "https://asset.kj8-thegame.com/info/production/content/1004410/bccfc5d435778789a6d694a6aef6cf8d.jpg?Expires=1796014513&Signature=mxc4vQuivtIs05uwA7U0xKex5V45f-zqKl9uJ1qn3aHa8GLfsUjexNf9fhBfYnFAVLOFxa2mvSatsPAVb59RdaCRHLXcSXBTg7CgZ0yVeZgrHPPnu6eck1SVk7YXI3nw2g7vUsbxGhJeKso3wlB3CwgyEnHBWCcANV3EwbbMl70T83MS7okplfywP0i0TxD7ekyH6kDttxBoETse2EbYXr1vve8ttfheXA7TfGNxkvEP21vklnWAds1UekNDfta2y6sa4-wsTYiZHOy5oJor39vV~8os6cinSaax6pU0l4mw7c4c6UzTkiyvjn0VzkcwTYQzGldmUoan6MDUcE~1rw__&Key-Pair-Id=K22LOBLWI3HWJQ",
+      "category": "update"
+    },
     {
       "id": "2026-11-25-official-1004400-defense-frontline-now-available",
       "date": "2026-11-25",
