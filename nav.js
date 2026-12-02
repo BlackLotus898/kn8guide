@@ -93,7 +93,7 @@
   // so we only treat the first segment as a base path if it's not already
   // one of our known top-level site folders (meaning: if it looks like a
   // page path, not a repo name, base should just be '/').
-  const KNOWN_TOP_LEVEL = ['characters','weapons','tracker','squadmaker','tierlist','beginner','banners','limited','gameguide','combat','announcements','socials','feedback','data','kn8 characters','vote','fan-zone'];
+  const KNOWN_TOP_LEVEL = ['characters','weapons','tracker','squadmaker','tierlist','beginner','banners','limited','gameguide','combat','announcements','socials','feedback','data','kn8 characters','vote','fan-zone','roadmap'];
   const pathParts = window.location.pathname.split('/').filter(Boolean);
   let base = '/';
   if (pathParts.length > 0 && !KNOWN_TOP_LEVEL.includes(pathParts[0].toLowerCase())) {
@@ -151,6 +151,7 @@
     </ul>
   </li>
   <a href="${base}announcements/">Announcements</a>
+  <a href="${base}roadmap/">Roadmap</a>
   <li class="nav-dropdown">
     <a href="${base}fan-zone/">Fan Zone ▾</a>
     <ul class="dropdown-menu">
@@ -231,4 +232,97 @@
       }
     }
   });
+})();
+
+// ── FESTIVE THEME (Dec 2026) ─────────────────────────────────────────────
+// Garland on the nav bar (every page) + falling snow on the home page hero.
+// Switches itself off after FESTIVE_END. To remove early, delete this block.
+(function () {
+  const FESTIVE_START = new Date('2026-12-01T00:00:00+09:00');
+  const FESTIVE_END   = new Date('2027-01-03T00:00:00+09:00');
+  const now = new Date();
+  if (now < FESTIVE_START || now >= FESTIVE_END) return;
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('main-nav');
+  if (!nav) return;
+
+  const css = document.createElement('style');
+  css.textContent = `
+    #main-nav { border-bottom-color: #5a1a24 !important; }
+    .festive-garland {
+      position: absolute; left: 0; right: 0; bottom: -13px; height: 14px;
+      pointer-events: none; z-index: 1; overflow: hidden; display: flex; justify-content: space-around;
+    }
+    .festive-garland::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+      background: linear-gradient(90deg, #1f6b3a, #2f9a55, #1f6b3a);
+    }
+    .festive-bulb {
+      position: relative; width: 6px; height: 9px; margin-top: 3px; border-radius: 50% 50% 45% 45%;
+      background: var(--c); box-shadow: 0 0 6px 1px var(--c);
+      animation: festiveTwinkle 2.4s ease-in-out infinite; animation-delay: var(--d);
+    }
+    .festive-bulb::before {
+      content: ''; position: absolute; top: -3px; left: 1px; width: 4px; height: 3px; background: #2a3a2c; border-radius: 1px;
+    }
+    @keyframes festiveTwinkle { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    .festive-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    @media (prefers-reduced-motion: reduce) { .festive-bulb { animation: none; } }
+  `;
+  document.head.appendChild(css);
+
+  // Garland
+  const g = document.createElement('div');
+  g.className = 'festive-garland';
+  g.setAttribute('aria-hidden', 'true');
+  const colors = ['#e8001a', '#f0b400', '#2fd16a', '#00d4ff'];
+  const n = Math.max(14, Math.floor(window.innerWidth / 46));
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('span');
+    b.className = 'festive-bulb';
+    b.style.setProperty('--c', colors[i % colors.length]);
+    b.style.setProperty('--d', ((i * 0.37) % 2.4).toFixed(2) + 's');
+    g.appendChild(b);
+  }
+  nav.appendChild(g);
+
+  // Snow (home page hero only)
+  const hero = document.querySelector('.hero');
+  if (!hero || reduce) return;
+  const cv = document.createElement('canvas');
+  cv.className = 'festive-snow';
+  cv.setAttribute('aria-hidden', 'true');
+  hero.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  let w, h, flakes = [];
+  function size() {
+    w = cv.width = hero.clientWidth; h = cv.height = hero.clientHeight;
+    const count = w < 700 ? 40 : 90;
+    while (flakes.length < count) flakes.push(mk(true));
+    flakes.length = count;
+  }
+  function mk(rand) {
+    return { x: Math.random() * (w || 1000), y: rand ? Math.random() * (h || 600) : -5,
+             r: 1 + Math.random() * 2.2, v: .3 + Math.random() * .8, s: Math.random() * Math.PI * 2 };
+  }
+  let t = 0, running = true;
+  function tick() {
+    if (!running) return;
+    ctx.clearRect(0, 0, w, h);
+    t += .01;
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    flakes.forEach(f => {
+      f.y += f.v; f.x += Math.sin(t + f.s) * .4;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  size();
+  window.addEventListener('resize', size);
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden; if (running) requestAnimationFrame(tick);
+  });
+  tick();
 })();

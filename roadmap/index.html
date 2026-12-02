@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Roadmap — K8 GUIDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../char-styles.css">
+<style>
+  .page-header { padding: 3.5rem 2rem 0; max-width: 1100px; margin: 0 auto; }
+  .page-label { font-family: 'Share Tech Mono', monospace; font-size: .7rem; letter-spacing: 5px; text-transform: uppercase; color: var(--red); margin-bottom: .6rem; }
+  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: 3px; color: #fff; line-height: 1; }
+  .page-desc { margin-top: .6rem; color: var(--muted); font-size: 1.05rem; max-width: 640px; }
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 2rem 6rem; }
+  .rm-heading { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 2px; color: #fff; margin: 0 0 .3rem; }
+  .rm-sub { font-family: 'Share Tech Mono', monospace; font-size: .7rem; letter-spacing: 1px; color: var(--muted); margin-bottom: 1rem; }
+  .rm-current { border: 1px solid var(--border); background: var(--panel); padding: 1.2rem; position: relative; }
+  .rm-current::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--red), var(--gold)); }
+  .rm-img { width: 100%; display: block; cursor: zoom-in; border: 1px solid var(--border); background: var(--dark); }
+  .rm-actions { margin-top: .9rem; display: flex; gap: .6rem; flex-wrap: wrap; }
+  .rm-btn { padding: .45rem 1rem; font-family: 'Share Tech Mono', monospace; font-size: .68rem; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border); color: var(--muted); text-decoration: none; background: none; cursor: pointer; }
+  .rm-btn:hover { color: var(--cyan); border-color: var(--cyan); }
+  .rm-archive { margin-top: 2.5rem; }
+  .rm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .rm-card { border: 1px solid var(--border); background: var(--panel); cursor: pointer; transition: border-color .2s, transform .2s; }
+  .rm-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .rm-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .rm-card div { padding: .6rem .8rem; font-family: 'Share Tech Mono', monospace; font-size: .72rem; letter-spacing: 1px; color: var(--text); }
+  .rm-empty { text-align: center; padding: 3rem; font-family: 'Share Tech Mono', monospace; font-size: .8rem; color: var(--muted); letter-spacing: 1px; border: 1px dashed var(--border); }
+  .rm-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1rem; cursor: zoom-out; }
+  .rm-lightbox.open { display: flex; }
+  .rm-lightbox img { max-width: 100%; max-height: 100%; }
+</style>
+</head>
+<body>
+<nav id="main-nav"></nav>
+<script src="../nav.js"></script>
+<div class="page-header">
+  <p class="page-label">// Developer Roadmap</p>
+  <h1 class="page-title">Monthly Roadmap</h1>
+  <p class="page-desc">The developers' roadmap of upcoming characters, events and updates, posted every month. Dates are in Japan time and subject to change.</p>
+</div>
+<div class="page">
+  <div id="current"></div>
+  <div class="rm-archive" id="archiveWrap" style="display:none;">
+    <h2 class="rm-heading">Past Roadmaps</h2>
+    <div class="rm-sub">// ARCHIVE</div>
+    <div class="rm-grid" id="archive"></div>
+  </div>
+</div>
+<div class="rm-lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+<footer>
+  <p>K8GUIDE — Fan-made strategy reference for Kaiju No. 8 The Game</p>
+  <p style="margin-top:.5rem;">Created by Lotus &nbsp;·&nbsp; <a href="https://discord.com/users/black_lotus88" target="_blank">Discord</a></p>
+  <p style="margin-top:.5rem;">© Naoya Matsumoto / SHUEISHA &nbsp;·&nbsp; Game by Akatsuki Games Inc. &nbsp;·&nbsp; This site is not affiliated with the official game.</p>
+</footer>
+<script>
+// ── ADD A NEW MONTH: put the image in /Roadmaps/ and add a line at the TOP of this list (newest first).
+const ROADMAPS = [
+  { id: '2026-12', label: 'December 2026', img: '../Roadmaps/2026-12.jpg' },
+];
+
+const cur = document.getElementById('current');
+if (!ROADMAPS.length) {
+  cur.innerHTML = '<div class="rm-empty">// ROADMAP COMING SOON</div>';
+} else {
+  const r = ROADMAPS[0];
+  cur.innerHTML = `
+    <h2 class="rm-heading">${r.label}</h2>
+    <div class="rm-sub">// CURRENT ROADMAP — TAP THE IMAGE TO ENLARGE</div>
+    <div class="rm-current">
+      <img class="rm-img" src="${r.img}" alt="${r.label} roadmap" data-full="${r.img}">
+      <div class="rm-actions">
+        <a class="rm-btn" href="${r.img}" target="_blank" rel="noopener">Open full size</a>
+        <a class="rm-btn" href="${r.img}" download>Download</a>
+      </div>
+    </div>`;
+  const rest = ROADMAPS.slice(1);
+  if (rest.length) {
+    document.getElementById('archiveWrap').style.display = '';
+    document.getElementById('archive').innerHTML = rest.map(x =>
+      `<div class="rm-card" data-full="${x.img}"><img src="${x.img}" alt="${x.label} roadmap" loading="lazy"><div>${x.label}</div></div>`).join('');
+  }
+}
+const lb = document.getElementById('lightbox'), lbi = document.getElementById('lightboxImg');
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-full]');
+  if (t) { lbi.src = t.dataset.full; lb.classList.add('open'); }
+  else if (e.target.closest('#lightbox')) lb.classList.remove('open');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
