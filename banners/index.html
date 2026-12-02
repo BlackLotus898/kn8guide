@@ -128,6 +128,33 @@
     padding: .8rem 1.2rem; margin-bottom: 2rem;
     font-family: 'Share Tech Mono', monospace; font-size: .68rem; letter-spacing: 1px; color: var(--muted);
   }
+
+  /* ── MULTI-CHARACTER BANNER (collage + popup) ── */
+  .banner-collage { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 8px; background: linear-gradient(135deg, #0d1220, #111827); }
+  .banner-collage img { width: 22%; max-width: 78px; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--border); }
+  button.banner-link { cursor: pointer; font-family: 'Bebas Neue', sans-serif; }
+  .pool-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(3,5,9,.92); display: none; overflow-y: auto; padding: 2rem 1rem; }
+  .pool-modal.open { display: block; }
+  .pool-dialog { max-width: 1000px; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--cyan); padding: 1.4rem; position: relative; }
+  .pool-close { position: absolute; top: .6rem; right: .8rem; background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; line-height: 1; }
+  .pool-close:hover { color: var(--red); }
+  .pool-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 2px; color: #fff; }
+  .pool-sub { font-family: 'Share Tech Mono', monospace; font-size: .68rem; letter-spacing: 1px; color: var(--muted); margin: .2rem 0 1.2rem; }
+  .pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; }
+  .pool-card { background: var(--dark); border: 1px solid var(--border); position: relative; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+  .pool-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+  .pool-stars { position: absolute; top: .5rem; left: .5rem; font-size: .6rem; color: var(--gold); letter-spacing: 1px; z-index: 2; text-shadow: 0 0 8px #000; }
+  .pool-ltd { position: absolute; top: .45rem; right: .45rem; z-index: 2; font-family: 'Share Tech Mono', monospace; font-size: .5rem; letter-spacing: 1px; padding: .1rem .35rem; color: var(--gold); border: 1px solid #806000; background: rgba(0,0,0,.7); }
+  .pool-card img { width: 100%; height: auto; display: block; }
+  .pool-info { padding: .7rem .8rem .9rem; display: flex; flex-direction: column; gap: .25rem; }
+  .pool-name { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 1px; color: #fff; line-height: 1.1; }
+  .pool-variant { font-family: 'Share Tech Mono', monospace; font-size: .58rem; letter-spacing: 1px; color: var(--muted); }
+  .pool-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+  .pool-tags .tag { padding: .1rem .45rem; font-size: .58rem; }
+  .tag-ice       { color: #80e8ff; border-color: #206080; background: rgba(100,220,255,.1); }
+  .tag-wind      { color: #80ffb0; border-color: #207040; background: rgba(80,255,140,.1); }
+  .tag-lightning { color: #ffe060; border-color: #806010; background: rgba(255,210,40,.1); }
+  .tag-water     { color: #60a8ff; border-color: #204a90; background: rgba(60,130,255,.1); }
 </style>
 </head>
 <body>
@@ -173,6 +200,35 @@
           <span class="tag tag-limited">Limited</span>
         </div>
         <a href="../characters/zoee-wanderfalke-rc/" class="banner-link">View Character →</a>
+      </div>
+    </div>
+
+    <!-- ── Defender Gacha ── -->
+    <div class="banner-card active">
+      <div class="banner-status active">LIVE NOW</div>
+      <div class="banner-photo">
+        <div class="banner-collage">
+          <img src="../Kn8 Characters/IsaoShinomiya-TUIW.png" alt="">
+          <img src="../Kn8 Characters/SaganShinomiya-DDD.png" alt="">
+          <img src="../Kn8 Characters/KikoruShinomiya-FPC.png" alt="">
+          <img src="../Kn8 Characters/AoiKaguragi-FD.png" alt="">
+          <img src="../Kn8 Characters/AkariMinase-SA.png" alt="">
+          <img src="../Kn8 Characters/GenNarumi-SPB.png" alt="">
+          <img src="../Kn8 Characters/Suited-SSP.png" alt="">
+        </div>
+      </div>
+      <div class="banner-info">
+        <div class="banner-type">Gacha — Rerun</div>
+        <div class="banner-name">Defender Gacha<br><span class="banner-variant">7 ★5 Defenders</span></div>
+        <div class="banner-dates">
+          <div>BANNER: <span>Nov 22 – Dec 8, 2026</span></div>
+          <div>MEDAL EXCHANGE: <span>Nov 22 – Dec 15, 2026</span></div>
+        </div>
+        <div class="banner-weapon">⭐ <strong>Featured Weapons:</strong> Fs-1002, SH-Iuggnil, Ax-Xmas 25, HM-Nohpyt, AR-Hgrumis, GS-Aremihc, HM-Ogopogo</div>
+        <div class="banner-tags">
+          <span class="tag tag-defender">Defender</span>
+        </div>
+        <button type="button" class="banner-link" data-pool="defender-gacha">View Characters (7) →</button>
       </div>
     </div>
 
@@ -942,6 +998,65 @@
   <div id="older-banners-toggle" style="text-align:center; margin: 1rem 0 2rem;">
     <button id="show-older-btn" onclick="toggleOlderBanners()" style="font-family:'Share Tech Mono',monospace; font-size:.75rem; letter-spacing:1px; text-transform:uppercase; padding:.5rem 1.2rem; border:1px solid var(--border); background:transparent; color:var(--muted); cursor:pointer;">Show Older Banners ▼</button>
   </div>
+  <div class="pool-modal" id="pool-modal" aria-hidden="true">
+    <div class="pool-dialog" role="dialog" aria-modal="true" aria-labelledby="pool-title">
+      <button type="button" class="pool-close" id="pool-close" aria-label="Close">×</button>
+      <div class="pool-title" id="pool-title"></div>
+      <div class="pool-sub" id="pool-sub"></div>
+      <div class="pool-grid" id="pool-grid"></div>
+    </div>
+  </div>
+
+  <script>
+  // ── Multi-character banners: add an entry here, then give the banner card a button with data-pool="<key>".
+  // Characters use the same fields as the roster. limitedTime:true shows a LIMITED TIME badge.
+  const BANNER_POOLS = {
+    'defender-gacha': {
+      title: 'Defender Gacha',
+      sub: '// 7 ★5 DEFENDERS — CLICK A CHARACTER TO OPEN THEIR PAGE',
+      chars: [
+        { id:'isao-shinomiya-tuiw', name:'Isao Shinomiya', variant:'The Unbreakable Iron Wall', stars:5, cls:'defender', types:['blunt'], elements:[], img:'IsaoShinomiya-TUIW.png' },
+        { id:'sagan-shinomiya-ddd', name:'Sagan Shinomiya', variant:'Dimensionally Distorted Destiny', stars:5, cls:'defender', types:['blunt'], elements:['fire'], img:'SaganShinomiya-DDD.png', limitedTime:true },
+        { id:'kikoru-shinomiya-fpc', name:'Kikoru Shinomiya', variant:'Full-Power Christmas', stars:5, cls:'defender', types:['slash'], elements:[], img:'KikoruShinomiya-FPC.png' },
+        { id:'aoi-kaguragi-fd', name:'Aoi Kaguragi', variant:'Fruits of Diligence', stars:5, cls:'defender', types:['blunt'], elements:[], img:'AoiKaguragi-FD.png' },
+        { id:'akari-minase-sa', name:'Akari Minase', variant:'Synchro Aptitude', stars:5, cls:'defender', types:['shot','slash'], elements:[], img:'AkariMinase-SA.png', limitedTime:true },
+        { id:'gen-narumi-spb', name:'Gen Narumi', variant:'Sky-Piercing Bolt', stars:5, cls:'defender', types:['slash'], elements:['lightning'], img:'GenNarumi-SPB.png', limitedTime:true },
+        { id:'suited-ssp', name:'Suited', variant:'Surging Swimsuit Power', stars:5, cls:'defender', types:['blunt'], elements:['water'], img:'Suited-SSP.png', limitedTime:true }
+      ]
+    }
+  };
+  (function () {
+    const modal = document.getElementById('pool-modal');
+    const grid = document.getElementById('pool-grid');
+    const tag = (v, c) => `<span class="tag tag-${c}">${v}</span>`;
+    function open(key) {
+      const p = BANNER_POOLS[key]; if (!p) return;
+      document.getElementById('pool-title').textContent = p.title;
+      document.getElementById('pool-sub').textContent = p.sub;
+      grid.innerHTML = p.chars.map(c => `
+        <a class="pool-card" href="../characters/${c.id}/">
+          <div class="pool-stars">${'★'.repeat(c.stars)}</div>
+          ${c.limitedTime ? '<div class="pool-ltd">LIMITED TIME</div>' : ''}
+          <img src="../Kn8 Characters/${c.img}" alt="${c.name} (${c.variant})">
+          <div class="pool-info">
+            <div class="pool-name">${c.name}</div>
+            <div class="pool-variant">${c.variant}</div>
+            <div class="pool-tags">${tag(c.cls, c.cls)}${c.types.map(t => tag(t, t)).join('')}${c.elements.map(e => tag(e, e)).join('')}</div>
+          </div>
+        </a>`).join('');
+      modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-pool]');
+      if (b) { open(b.dataset.pool); return; }
+      if (e.target === modal || e.target.id === 'pool-close') close();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
+  </script>
+
   <script>
   function toggleOlderBanners() {
     const older = document.querySelectorAll('.older-banner');
