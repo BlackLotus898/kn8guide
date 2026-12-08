@@ -1,6 +1,19 @@
 {
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-08",
   "announcements": [
+    {
+      "id": "2026-12-08-official-1004510-data-update-event-preview",
+      "date": "2026-12-08",
+      "type": "game",
+      "title": "Data Update & Event Preview",
+      "summary": "Thank you for playing KAIJU NO. 8 THE GAME. A data update is scheduled for the following time: 2026-12-10T03:00:00Z This data update includes the following content: Event Overview ■ New Gacha Scheduled to start: 2026-12-10T03:00:00Z For more details, please check our official X (",
+      "link": "https://info.kj8-thegame.com/news/1004510?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004510?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "image": "https://asset.kj8-thegame.com/info/production/content/1004510/bccfc5d435778789a6d694a6aef6cf8d.jpg?Expires=1796807807&Signature=XBiweo5X96Gc~scnYlYMl671vhx5voYsyb0NS82EpLLg-hjW2uDymvrGONccMlD0BB1hpSRteuJr0B0fxVhFvtpcFVMhrLmQn00yuaov5x8MYGEnJkHZsT9xWWtnAYAEJ6QlOCWiC9KEDynw2N5tFFLVwqP83Fzze~0LcBG5yj-NOkJkbBXVhBx1IqAteQQy0XS0Cgvffd8XyJ3ULIGRp2K98IZwmU-WuYc4u5IFU58GdEiCg-YoF5CLu4gTmH6Vtwoa8G17A-kewCpZ27OEyiY1fL2G15MEV4jZj0wCJMHRk-f~XNEbOr-qm8bfyyniSSt6M8YABWUpSGkRVBiBGw__&Key-Pair-Id=K22LOBLWI3HWJQ",
+      "category": "update"
+    },
     {
       "id": "2026-12-07-official-1004500-fierce-battle-area-attribute-ice-added",
       "date": "2026-12-07",
