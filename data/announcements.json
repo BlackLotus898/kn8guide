@@ -2,6 +2,43 @@
   "lastUpdated": "2026-12-10",
   "announcements": [
     {
+      "id": "2026-12-10-official-1004550-kaiju-rush-now-available",
+      "date": "2026-12-10",
+      "type": "game",
+      "title": "Kaiju Rush Now Available!",
+      "summary": "Overview Kaiju Rush has come online as of 2026-12-10T03:00:00Z . In Kaiju Rush, you will fight against Kaiju while carrying over elements such as HP and SP from battle to battle. Utilize Support Effects, challenge the Kaiju, and clear quests to earn rewards! Availability Period 2",
+      "link": "https://info.kj8-thegame.com/news/1004550?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004550?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "image": "https://asset.kj8-thegame.com/info/production/content/1004550/35d8e3ba7399e4694cc063cc002ac158.jpg?Expires=1797025417&Signature=iiZqtwaY6AhmORcXYqIOBK00~FaSKWHAht4~fw0SIpMhwAwvm8If3eB0uXCqVJMYKqaiKR7nzbj-nHVoYF~gwsipYWyyYwqsim8SaNZjuxdUOQKbjMIeQ--UGpImIbehjXPrXXIKFiABDCTGVPLL6j70pXyJIUOzpupfIAYk29bWDrcLc1JVtWTzI956T4OCBDeWo0N2LPkOeMXT1U1dB70~w0c1AiUl8QZLu~So3GvShgWnNQDidDl7CP2yOKvQlFgAZwoaytsNmszeIh1TpOFbneQFkJ3UPrZXEHJi5X1gSvRLXONZ2TeiaKRT2BKhnqwui~0xIhcZaivxPKP~mg__&Key-Pair-Id=K22LOBLWI3HWJQ",
+      "category": "event"
+    },
+    {
+      "id": "2026-12-10-official-1004540-sagan-shinomiya-pickup-gacha-now-available",
+      "date": "2026-12-10",
+      "type": "game",
+      "title": "Sagan Shinomiya Pickup Gacha Now Available!",
+      "summary": "Availability Period Gacha Availability Period 2026-12-10T03:00:00Z - 2026-12-29T02:59:59Z Pickup Character/Weapon Exchange Period 2026-12-10T03:00:00Z - 2027-01-05T02:59:59Z Pickup Gacha Overview Pickup Content This Pickup Gacha features the following character and weapon! ■ New ",
+      "link": "https://info.kj8-thegame.com/news/1004540?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004540?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "image": "https://asset.kj8-thegame.com/info/production/content/1004540/054b704afc2800ea39fe0d7a97b5e551.jpg?Expires=1797025418&Signature=lGw1fUlXUTkczG6OsNOtIRoRW1DCMm5UlbwrsQ3wsHLq9JW7Q7YrhzSEcgKISi5lNo9lkZPq7fcm74YDAIRB9mDx9Ogy2s0jgHz~v0PiE7~v1jOAHYo9djeOfzp3YIgPnPvbZ4D5d6eIIdf-9WnOH9JK1cCg6CW9EKkOQsZQ-Ajo9FPZw63SKllHA7mYk6JS3wnf1ZaA28oGweNBCh9Ml~hAySAOj6wfWQbv7oDOTSkbNwN9nOGe7HagjIMy9NCAHo4eJRGOReV~Fe~Lj7A0FrC53dBE1-RyDdiVUDMQ7ty6wv8svUp5wI8KG1xk2WKd54PFKm0Yhhv8J6U5irbplw__&Key-Pair-Id=K22LOBLWI3HWJQ",
+      "category": "gacha"
+    },
+    {
+      "id": "2026-12-10-official-1004525-regarding-skill-description-fix-for-dazzling-splas",
+      "date": "2026-12-10",
+      "type": "game",
+      "title": "Regarding Skill Description Fix for [Dazzling Splash] Mina Ashiro",
+      "summary": "Thank you for playing KAIJU NO. 8 THE GAME. During the data update on 2026-12-10T03:00:00Z , we revised and standardized the Passive Skill description for the character below to align its wording with similar skills. ■ [Dazzling Splash] Mina Ashiro's Passive Skill \"Waterside Gunp",
+      "link": "https://info.kj8-thegame.com/news/1004525?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004525?language=en",
+      "source": "official",
+      "autoAdded": true
+    },
+    {
       "id": "2026-12-09-official-1004530-training-role-material-2x-rewards-campaign-now-ava",
       "date": "2026-12-09",
       "type": "game",
