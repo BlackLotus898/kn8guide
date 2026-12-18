@@ -108,6 +108,35 @@
     background: url('kn8.png') center center / cover no-repeat;
   }
 
+  /* Festive hero (class added by nav.js during the holiday window; reverts automatically) */
+  .hero.festive {
+    background:
+      linear-gradient(to bottom, #080b10 0%, rgba(8,11,16,0) 32%),
+      url('hero-christmas.jpg') right bottom / 86% auto no-repeat,
+      #080b10;
+  }
+  .hero.festive .hero-overlay {
+    background: linear-gradient(
+      to right,
+      rgba(8,11,16,0.80) 0%,
+      rgba(8,11,16,0.45) 28%,
+      rgba(8,11,16,0.05) 55%,
+      rgba(8,11,16,0) 100%
+    );
+  }
+  .hero.festive .hero-glow { display: none; }
+  @media (max-width: 760px) {
+    .hero.festive {
+      background:
+        linear-gradient(to bottom, #080b10 0%, rgba(8,11,16,0) 30%),
+        url('hero-christmas.jpg') 50% 100% / 190% auto no-repeat,
+        #080b10;
+    }
+    .hero.festive .hero-overlay {
+      background: linear-gradient(to bottom, rgba(8,11,16,0.92) 0%, rgba(8,11,16,0.6) 40%, rgba(8,11,16,0) 75%);
+    }
+  }
+
   .hero-overlay {
     position: absolute;
     inset: 0;

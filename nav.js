@@ -287,9 +287,12 @@
   }
   nav.appendChild(g);
 
-  // Snow (home page hero only)
+  // Snow + festive hero image (home page hero only; runs once the hero exists)
+  function startHero() {
   const hero = document.querySelector('.hero');
-  if (!hero || reduce) return;
+  if (!hero) return;
+  hero.classList.add('festive');
+  if (reduce) return;
   const cv = document.createElement('canvas');
   cv.className = 'festive-snow';
   cv.setAttribute('aria-hidden', 'true');
@@ -325,4 +328,6 @@
     running = !document.hidden; if (running) requestAnimationFrame(tick);
   });
   tick();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startHero); else startHero();
 })();
