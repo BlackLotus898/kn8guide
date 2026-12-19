@@ -137,6 +137,7 @@
       <li><a href="${base}gameguide/spec-ops/">Spec-Ops Rank</a></li>
       <li><a href="${base}gameguide/progression/">Character Progression</a></li>
       <li><a href="${base}gameguide/unlocked-potential/">Unlocked Potential</a></li>
+      <li><a href="${base}gameguide/duel/">DUEL</a></li>
       <li><a href="${base}gameguide/achievements/">Unknown Achievements</a></li>
     </ul>
   </li>
