@@ -66,6 +66,7 @@
   .tag-wind { color: #80ffb0; border-color: #207040; background: rgba(80,255,140,.1); }
   .tag-lightning { color: #ffe060; border-color: #806010; background: rgba(255,210,40,.1); }
   .tag-water { color: #60a8ff; border-color: #204a90; background: rgba(60,130,255,.1); }
+  .pool-rot { position: absolute; top: .45rem; right: .45rem; z-index: 2; font-family: 'Share Tech Mono', monospace; font-size: .5rem; letter-spacing: 1px; padding: .1rem .35rem; color: var(--cyan); border: 1px solid rgba(0,212,255,.5); background: rgba(0,0,0,.7); }
   .duel-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1rem; cursor: zoom-out; }
   .duel-lightbox.open { display: flex; }
   .duel-lightbox img { max-width: 100%; max-height: 100%; }
@@ -94,7 +95,7 @@
     <a href="../achievements/">Unknown Achievements</a>
   </div>
 
-  <div class="wip-note">// SOURCE: OFFICIAL PREVIEWS FROM @KJ8_THEGAME_EN. DUEL WAS STILL UNDER DEVELOPMENT — VALUES AND SCREENS MAY CHANGE.</div>
+  <div class="wip-note">// SOURCE: OFFICIAL DUEL SEASON 0 AND DUEL GACHA ANNOUNCEMENTS, PLUS PREVIEWS FROM @KJ8_THEGAME_EN. PREVIEW IMAGES WERE MARKED WORK IN PROGRESS. RULES AND REWARDS CAN CHANGE WHEN SEASON 1 LAUNCHES.</div>
 
   <div class="guide-section" id="overview">
     <div class="guide-section-header">
@@ -104,13 +105,52 @@
     <div class="guide-section-body">
       <p class="guide-text">DUEL is a <strong>4v4 auto-battle mode</strong> where you compete against squads trained by other players. You set up your own squad, then watch it fight on <strong>AUTO</strong>. Character enhancement and squad setup are the keys to victory, so experiment with different squad combinations to claim wins.</p>
       <ul class="guide-list">
-        <li><strong>Squad of 4:</strong> four characters, each with equipped PLT, plus Support Effects.</li>
+        <li><strong>Squad of 4:</strong> four characters, each with equipped PLT and a Support Effect.</li>
         <li><strong>Auto Setup:</strong> unsure what to pick? Auto Setup can fill your squad for you.</li>
         <li><strong>Tiers:</strong> your tier changes with your battle results, from Bronze up to Champion.</li>
         <li><strong>Rewards:</strong> earn DUEL Points to spend in the Shop, plus Dimensional Crystals based on your end-of-season rank.</li>
       </ul>
+      <div class="highlight-box"><strong>DUEL Season 0 is live:</strong> Dec 21, 2026 12:00 JST – Jan 3, 2027 23:59 JST. Rewards can be claimed until Jan 4, 2027 23:59 JST. <strong>Eligibility:</strong> Spec-Ops Rank 2 or higher. Season 0 is a pre-launch event where everyone competes in the same tier.</div>
       <img class="duel-img" src="../../Duel/duel-overview.jpg" alt="DUEL overview" data-full="../../Duel/duel-overview.jpg">
       <div class="duel-cap">// DUEL OVERVIEW — official preview (work in progress)</div>
+    </div>
+  </div>
+
+  <div class="guide-section" id="rules">
+    <div class="guide-section-header">
+      <span class="guide-section-icon">📜</span>
+      <span class="guide-section-title">How to Play & Battle Rules</span>
+    </div>
+    <div class="guide-section-body">
+      <ul class="guide-list">
+        <li><strong>Getting started:</strong> register your <strong>Defense Squad</strong> first. You then receive an initial DUEL Rating, enter the rankings and appear as an opponent for other players. After that, put together an <strong>Offense Squad</strong> and pick an opponent to battle.</li>
+        <li><strong>Auto battles:</strong> DUEL battles play out entirely on auto. You can skip after 1 round has elapsed, which jumps to the results and does not affect the outcome. Retreating, or not resuming an interrupted battle, counts as a loss.</li>
+        <li><strong>Battle length:</strong> a battle ends when either squad is wiped out or when <strong>5 rounds</strong> have elapsed.</li>
+        <li><strong>Stage effects:</strong> stage effects are active during DUEL battles. Check the DUEL event screen for the current effects.</li>
+      </ul>
+      <table class="duel-table">
+        <tr><th>Condition</th><th>Winner</th></tr>
+        <tr><td>Either squad is wiped out</td><td>The player who wiped out the opposing squad</td></tr>
+        <tr><td>Both squads have 1 or more survivors</td><td>The player who dealt more total damage (damage to Shields doesn't count). If tied, the attacking player wins.</td></tr>
+      </table>
+      <p class="guide-text"><strong>DUEL Rating:</strong> winning raises your rating and losing lowers it, whether you were on Defense or Offense. The change is larger when the rating gap between you and your opponent is wider, and your ranking is determined by your DUEL Rating. If a battle runs past the event end time, your rating doesn't change.</p>
+    </div>
+  </div>
+
+  <div class="guide-section" id="deploy">
+    <div class="guide-section-header">
+      <span class="guide-section-icon">🎟️</span>
+      <span class="guide-section-title">Deploy Tickets & Opponents</span>
+    </div>
+    <div class="guide-section-body">
+      <ul class="guide-list">
+        <li><strong>Choosing opponents:</strong> three opponents are selected for you automatically. Choose one to battle.</li>
+        <li><strong>Deploying:</strong> attacking on Offense consumes <strong>1 DUEL Deploy Ticket</strong>. You can't deploy with none left.</li>
+        <li><strong>Ticket cap:</strong> you can hold up to <strong>10</strong>, and everyone starts a season with 10.</li>
+        <li><strong>Daily refill:</strong> +5 tickets at 4:00 AM JST. If you have 6 or more, you only get enough to reach 10.</li>
+        <li><strong>Crystal refill:</strong> once per day you can spend <strong>20 Dimensional Crystals</strong> to restore 5 tickets (limit resets 4:00 AM JST). This is only available from Day 2 of the season.</li>
+        <li><strong>Redraws:</strong> you can redraw opponents up to <strong>10 times per day</strong>, restored at 4:00 AM JST.</li>
+      </ul>
     </div>
   </div>
 
@@ -122,9 +162,10 @@
     <div class="guide-section-body">
       <p class="guide-text">Each squad is <strong>4 characters</strong> with their <strong>Support Effects</strong> and <strong>Plates (PLT)</strong>. These are the key to victory. You build an Offense Squad to challenge others, and other players challenge your Defense Squad.</p>
       <ul class="guide-list">
-        <li><strong>Hidden information:</strong> the characters and PLT in <strong>Slots 3 and 4</strong> of an opponent's Defense Squad are hidden. Predict the concealed enemies and PLT before you challenge them.</li>
-        <li><strong>DUEL Rating:</strong> shown on the setup screen alongside your rank (the preview shows a rating such as 1599).</li>
-        <li><strong>Deploy:</strong> challenges are started with the Deploy button (the preview shows a ticket icon with a count of 1 beside it).</li>
+        <li><strong>Defense Squad:</strong> this squad fights when other players attack you. Edits are reflected every <strong>5 minutes</strong>, and characters' equipment and uniparts always use their most up-to-date setups.</li>
+        <li><strong>Hidden information:</strong> the characters and PLT in <strong>Slots 3 and 4</strong> of a Defense Squad are hidden from other players. Predict the concealed enemies and PLT before you challenge them.</li>
+        <li><strong>Offense Squads:</strong> you can save up to <strong>5</strong> Offense Squads to deploy when attacking.</li>
+        <li><strong>DUEL Rating:</strong> shown on the setup screen with your rank (the preview shows a rating such as 1599).</li>
       </ul>
       <img class="duel-img" src="../../Duel/duel-setup.jpg" alt="DUEL squad setup" data-full="../../Duel/duel-setup.jpg">
       <div class="duel-cap">// DUEL SQUAD SETUP — official preview (work in progress)</div>
@@ -138,6 +179,11 @@
     </div>
     <div class="guide-section-body">
       <p class="guide-text"><strong>Support Effects</strong> are equipped to characters to strengthen your squad, and each has a <strong>cost</strong>. Your total cost must stay within the limit (the preview shows 250 / 400 for one character). <strong>PLT</strong> are equipped to each character, and there are limits to the types and number of PLT a single character can equip (the preview shows 8 / 8 assigned).</p>
+      <ul class="guide-list">
+        <li><strong>Same lineup for everyone:</strong> every player gets the same Support Effects (up to <strong>1 per character</strong>) and the same types and quantities of PLT.</li>
+        <li><strong>Cost limit:</strong> each Support Effect has a cost, and your squad's combination can't exceed the limit. Effects activate during battle when their conditions are met.</li>
+        <li><strong>PLT:</strong> equipped PLT are broken by enemy attacks of the <strong>same attribute</strong>.</li>
+      </ul>
       <p class="guide-text">Support Effects come in ranks with different costs. In the preview, <strong>PLT Break I</strong> comes in four versions:</p>
       <table class="duel-table">
         <tr><th>Version</th><th>Cost</th></tr>
@@ -165,6 +211,10 @@
         <li>Inflicting Break <strong>increases the damage they take</strong>.</li>
         <li>Inflicting Break <strong>triggers a Follow-Up Attack</strong> from your allies.</li>
       </ul>
+      <ul class="guide-list">
+        <li><strong>Break state:</strong> when all of a character's PLT are broken, they enter Break. Their Ultimate Gauge and Transcendence Gauge decrease, and they can't act until they recover.</li>
+        <li><strong>Follow-up:</strong> causing a Break on an enemy triggers a Follow-Up Attack from your battle buddy.</li>
+      </ul>
       <p class="guide-text">Time it right and you can turn the tables even from a tough spot.</p>
       <img class="duel-img" src="../../Duel/duel-break.jpg" alt="Break" data-full="../../Duel/duel-break.jpg">
       <div class="duel-cap">// BREAK — official preview (work in progress)</div>
@@ -178,10 +228,11 @@
     </div>
     <div class="guide-section-body">
       <div class="tier-row"><span class="tier-chip">Bronze</span><span class="tier-chip">Silver</span><span class="tier-chip">Gold</span><span class="tier-chip">Platinum</span><span class="tier-chip">Diamond</span><span class="tier-chip">Master</span><span class="tier-chip">Champion</span></div>
+      <p class="guide-text">In Season 0, DUEL Rating and ranking status <strong>do not carry over</strong> to Season 1, and the Season Records screen logs it as your best record in the Bronze tier. Use Season 0 to experiment with squads before placement matches.</p>
       <table class="duel-table">
         <tr><th>Season</th><th>What happens</th></tr>
-        <tr><td><strong>Season 0</strong></td><td>The inaugural pre-season. Runs until <strong>January 3, 2027 (JST, UTC+9)</strong>. There are no tier promotions or demotions, so everyone stays in Bronze.</td></tr>
-        <tr><td><strong>Season 1</strong></td><td>All players start in Bronze.</td></tr>
+        <tr><td><strong>Season 0</strong></td><td>The inaugural pre-season, Dec 21, 2026 – <strong>Jan 3, 2027 (JST)</strong>. There are no tier promotions or demotions, so everyone stays in Bronze.</td></tr>
+        <tr><td><strong>Season 1</strong></td><td>All players start in Bronze. Your assigned tier is determined by your rank in the Season 1 tier placement matches. Schedule details will be announced.</td></tr>
         <tr><td><strong>Season 2 onward</strong></td><td>You are promoted, demoted, or stay in your tier based on the previous season's results.</td></tr>
       </table>
       <img class="duel-img" src="../../Duel/duel-tiers.jpg" alt="Tiers and seasons" data-full="../../Duel/duel-tiers.jpg">
@@ -195,7 +246,14 @@
       <span class="guide-section-title">Rewards & DUEL Shop</span>
     </div>
     <div class="guide-section-body">
-      <p class="guide-text">Exchange <strong>DUEL Points</strong> earned in DUEL for items in the Shop. You also earn <strong>Dimensional Crystals</strong> based on your rank at the end of the season.</p>
+      <p class="guide-text">DUEL has three reward types, and all of them pay out <strong>DUEL Points</strong> to spend in the Shop. Battle and Mission rewards matter as much as Ranking rewards, so keep using your Deploy Tickets.</p>
+      <ul class="guide-list">
+        <li><strong>Battle Rewards:</strong> DUEL Points after attacking on Offense. The amount depends on win or loss. Nothing is earned if a battle runs past the event end time.</li>
+        <li><strong>Mission Rewards:</strong> DUEL Points for login days and number of attacks. They can be claimed during the reward claim period, and aren't mailed afterward.</li>
+        <li><strong>Ranking Rewards:</strong> based on your DUEL Rating (ties go to whoever reached that rating first). Sent by Mail at 4:00 AM JST two days after the event ends. In Season 0, Season 0-exclusive titles are given instead of tier-based titles.</li>
+        <li><strong>Season-end Dimensional Crystals:</strong> earned based on your rank at the end of a season.</li>
+        <li><strong>DUEL Points:</strong> never expire and carry into future seasons. Season 0 Shop items can be exchanged until <strong>Feb 1, 2027 11:59 JST</strong>.</li>
+      </ul>
       <table class="duel-table">
         <tr><th>Item</th><th>Cost (preview)</th><th>Limit (preview)</th></tr>
         <tr><td>Talent Fragment [Attacker]</td><td>150</td><td>10 times</td></tr>
@@ -211,7 +269,7 @@
         <li><strong>Special R&amp;D Materials α &amp; β:</strong> used on equipped uniparts. α keeps the stat type and redraws only the stat value; β changes the part to a specified stat type (the value is drawn with equal probability from the candidates).</li>
         <li><strong>DUEL Gacha Ticket:</strong> a ticket for the DUEL Gacha.</li>
       </ul>
-      <div class="highlight-box"><strong>Note:</strong> the shop screen was marked work in progress, and the costs and limits above are read from that preview image, so they may change.</div>
+      <div class="highlight-box"><strong>Note:</strong> the costs and limits above are read from a preview image that was marked work in progress, so check the in-game Shop for current values.</div>
       <img class="duel-img" src="../../Duel/duel-rewards.jpg" alt="DUEL rewards" data-full="../../Duel/duel-rewards.jpg">
       <div class="duel-cap">// DUEL REWARDS — official preview (work in progress)</div>
     </div>
@@ -223,10 +281,15 @@
       <span class="guide-section-title">DUEL Gacha: Featured ★5 Characters</span>
     </div>
     <div class="guide-section-body">
-      <p class="guide-text">The DUEL Gacha features these <strong>29 ★5 characters</strong>. Click a character to open their page. See the in-game news for full details on the gacha.</p>
+      <ul class="guide-list">
+        <li><strong>Availability:</strong> Dec 21, 2026 – Jun 8, 2027 (JST). It can only be pulled with <strong>DUEL Gacha Tickets</strong> (bought with DUEL Points in the Shop), and it doesn't give Gacha Medals.</li>
+        <li><strong>Rotating lineup:</strong> some characters and weapons rotate with each run and won't be in the next one, "DUEL Gacha Ver. 2" (planned for Jun 1, 2027). DUEL Gacha Tickets can't be used in Ver. 2, so spend them before this run ends.</li>
+        <li><strong>Pity:</strong> 9 weapon pulls in a row guarantees a ★4 or higher character on the next pull.</li>
+      </ul>
+      <p class="guide-text">Featured ★5 characters (<strong>29</strong>). Click a character to open their page. Ones marked <strong>Rotating</strong> leave in Ver. 2.</p>
       <div class="pool-grid">
       <a class="pool-card" href="../../characters/kn8-f98/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/KN8-F98.png" alt="Kaiju No. 8 (Fortitude 9.8)"><div class="pool-info"><div class="pool-name">Kaiju No. 8</div><div class="pool-variant">Fortitude 9.8</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-blunt">blunt</span></div></div></a>
-      <a class="pool-card" href="../../characters/kn8-sv/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/KN8-SV.png" alt="Kaiju No. 8 (Scorching Variant)"><div class="pool-info"><div class="pool-name">Kaiju No. 8</div><div class="pool-variant">Scorching Variant</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-blunt">blunt</span><span class="tag tag-fire">fire</span></div></div></a>
+      <a class="pool-card" href="../../characters/kn8-sv/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/KN8-SV.png" alt="Kaiju No. 8 (Scorching Variant)"><div class="pool-info"><div class="pool-name">Kaiju No. 8</div><div class="pool-variant">Scorching Variant</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-blunt">blunt</span><span class="tag tag-fire">fire</span></div></div></a>
       <a class="pool-card" href="../../characters/mina-ashiro-os/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/MinaAshiro-OS.png" alt="Mina Ashiro (Off the Scale)"><div class="pool-info"><div class="pool-name">Mina Ashiro</div><div class="pool-variant">Off the Scale</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-shot">shot</span></div></div></a>
       <a class="pool-card" href="../../characters/mina-ashiro-sc/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/MinaAshiro-SC.png" alt="Mina Ashiro (Superb Combination)"><div class="pool-info"><div class="pool-name">Mina Ashiro</div><div class="pool-variant">Superb Combination</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-shot">shot</span></div></div></a>
       <a class="pool-card" href="../../characters/reno-ichikawa-tcu/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/RenoIchikawa-TCU.png" alt="Reno Ichikawa (The Compatible User)"><div class="pool-info"><div class="pool-name">Reno Ichikawa</div><div class="pool-variant">The Compatible User</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-shot">shot</span><span class="tag tag-ice">ice</span></div></div></a>
@@ -239,24 +302,25 @@
       <a class="pool-card" href="../../characters/soshiro-hoshina-atp/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/SoshiroHoshina-ATP.png" alt="Soshiro Hoshina (Ax Technique Proficiency)"><div class="pool-info"><div class="pool-name">Soshiro Hoshina</div><div class="pool-variant">Ax Technique Proficiency</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-slash">slash</span></div></div></a>
       <a class="pool-card" href="../../characters/soshiro-hoshina-np/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/SoshiroHoshina-NP.png" alt="Soshiro Hoshina (New Possibilities)"><div class="pool-info"><div class="pool-name">Soshiro Hoshina</div><div class="pool-variant">New Possibilities</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-wind">wind</span></div></div></a>
       <a class="pool-card" href="../../characters/gen-narumi-jsc/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/GenNarumi-JSC.png" alt="Gen Narumi (Japan&#x27;s Strongest Combatant)"><div class="pool-info"><div class="pool-name">Gen Narumi</div><div class="pool-variant">Japan&#x27;s Strongest Combatant</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-shot">shot</span></div></div></a>
-      <a class="pool-card" href="../../characters/gen-narumi-fs/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/GenNarumi-FS.png" alt="Gen Narumi (Future Sight)"><div class="pool-info"><div class="pool-name">Gen Narumi</div><div class="pool-variant">Future Sight</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-shot">shot</span></div></div></a>
+      <a class="pool-card" href="../../characters/gen-narumi-fs/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/GenNarumi-FS.png" alt="Gen Narumi (Future Sight)"><div class="pool-info"><div class="pool-name">Gen Narumi</div><div class="pool-variant">Future Sight</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-shot">shot</span></div></div></a>
       <a class="pool-card" href="../../characters/gen-narumi-jss/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/GenNarumi-JSS.png" alt="Gen Narumi (Japan&#x27;s Strongest Santa)"><div class="pool-info"><div class="pool-name">Gen Narumi</div><div class="pool-variant">Japan&#x27;s Strongest Santa</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-ice">ice</span></div></div></a>
-      <a class="pool-card" href="../../characters/haruichi-izumo-cc/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/HaruichiIzumo-CC.png" alt="Haruichi Izumo (Calculated Choice)"><div class="pool-info"><div class="pool-name">Haruichi Izumo</div><div class="pool-variant">Calculated Choice</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-shot">shot</span></div></div></a>
+      <a class="pool-card" href="../../characters/haruichi-izumo-cc/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/HaruichiIzumo-CC.png" alt="Haruichi Izumo (Calculated Choice)"><div class="pool-info"><div class="pool-name">Haruichi Izumo</div><div class="pool-variant">Calculated Choice</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-shot">shot</span></div></div></a>
       <a class="pool-card" href="../../characters/aoi-kaguragi-fd/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/AoiKaguragi-FD.png" alt="Aoi Kaguragi (Fruits of Diligence)"><div class="pool-info"><div class="pool-name">Aoi Kaguragi</div><div class="pool-variant">Fruits of Diligence</div><div class="pool-tags"><span class="tag tag-defender">defender</span><span class="tag tag-blunt">blunt</span></div></div></a>
       <a class="pool-card" href="../../characters/isao-shinomiya-tuiw/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/IsaoShinomiya-TUIW.png" alt="Isao Shinomiya (The Unbreakable Iron Wall)"><div class="pool-info"><div class="pool-name">Isao Shinomiya</div><div class="pool-variant">The Unbreakable Iron Wall</div><div class="pool-tags"><span class="tag tag-defender">defender</span><span class="tag tag-blunt">blunt</span></div></div></a>
       <a class="pool-card" href="../../characters/isao-shinomiya-pf/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/IsaoShinomiya-PF.png" alt="Isao Shinomiya (Prime Fist)"><div class="pool-info"><div class="pool-name">Isao Shinomiya</div><div class="pool-variant">Prime Fist</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-blunt">blunt</span></div></div></a>
-      <a class="pool-card" href="../../characters/hikari-shinomiya-tv/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/HikariShinomiya-TV.png" alt="Hikari Shinomiya (The Valkyrie)"><div class="pool-info"><div class="pool-name">Hikari Shinomiya</div><div class="pool-variant">The Valkyrie</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-wind">wind</span></div></div></a>
-      <a class="pool-card" href="../../characters/akari-minase-fc/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/AkariMinase-FC.png" alt="Akari Minase (Festive Christmas)"><div class="pool-info"><div class="pool-name">Akari Minase</div><div class="pool-variant">Festive Christmas</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-shot">shot</span><span class="tag tag-fire">fire</span></div></div></a>
+      <a class="pool-card" href="../../characters/hikari-shinomiya-tv/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/HikariShinomiya-TV.png" alt="Hikari Shinomiya (The Valkyrie)"><div class="pool-info"><div class="pool-name">Hikari Shinomiya</div><div class="pool-variant">The Valkyrie</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-wind">wind</span></div></div></a>
+      <a class="pool-card" href="../../characters/akari-minase-fc/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/AkariMinase-FC.png" alt="Akari Minase (Festive Christmas)"><div class="pool-info"><div class="pool-name">Akari Minase</div><div class="pool-variant">Festive Christmas</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-shot">shot</span><span class="tag tag-fire">fire</span></div></div></a>
       <a class="pool-card" href="../../characters/rin-shinonome-ah/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/RinShinonome-AH.png" alt="Rin Shinonome (Aspiration and Honor)"><div class="pool-info"><div class="pool-name">Rin Shinonome</div><div class="pool-variant">Aspiration and Honor</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-shot">shot</span></div></div></a>
-      <a class="pool-card" href="../../characters/jura-igarashi-gd/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/JuraIgarashi-GD.png" alt="Jura Igarashi (Grit and Duty)"><div class="pool-info"><div class="pool-name">Jura Igarashi</div><div class="pool-variant">Grit and Duty</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-blunt">blunt</span><span class="tag tag-fire">fire</span></div></div></a>
-      <a class="pool-card" href="../../characters/sagan-shinomiya-ddd/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/SaganShinomiya-DDD.png" alt="Sagan Shinomiya (Dimensionally Distorted Destiny)"><div class="pool-info"><div class="pool-name">Sagan Shinomiya</div><div class="pool-variant">Dimensionally Distorted Destiny</div><div class="pool-tags"><span class="tag tag-defender">defender</span><span class="tag tag-blunt">blunt</span><span class="tag tag-fire">fire</span></div></div></a>
-      <a class="pool-card" href="../../characters/sagan-shinomiya-ol/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/SaganShinomiya-OL.png" alt="Sagan Shinomiya (Over Limit)"><div class="pool-info"><div class="pool-name">Sagan Shinomiya</div><div class="pool-variant">Over Limit</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-fire">fire</span></div></div></a>
+      <a class="pool-card" href="../../characters/jura-igarashi-gd/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/JuraIgarashi-GD.png" alt="Jura Igarashi (Grit and Duty)"><div class="pool-info"><div class="pool-name">Jura Igarashi</div><div class="pool-variant">Grit and Duty</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-blunt">blunt</span><span class="tag tag-fire">fire</span></div></div></a>
+      <a class="pool-card" href="../../characters/sagan-shinomiya-ddd/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/SaganShinomiya-DDD.png" alt="Sagan Shinomiya (Dimensionally Distorted Destiny)"><div class="pool-info"><div class="pool-name">Sagan Shinomiya</div><div class="pool-variant">Dimensionally Distorted Destiny</div><div class="pool-tags"><span class="tag tag-defender">defender</span><span class="tag tag-blunt">blunt</span><span class="tag tag-fire">fire</span></div></div></a>
+      <a class="pool-card" href="../../characters/sagan-shinomiya-ol/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/SaganShinomiya-OL.png" alt="Sagan Shinomiya (Over Limit)"><div class="pool-info"><div class="pool-name">Sagan Shinomiya</div><div class="pool-variant">Over Limit</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-slash">slash</span><span class="tag tag-fire">fire</span></div></div></a>
       <a class="pool-card" href="../../characters/chester-tar/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/Chester-TAR.png" alt="Chester Lochburn (The All-Rounder)"><div class="pool-info"><div class="pool-name">Chester Lochburn</div><div class="pool-variant">The All-Rounder</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-shot">shot</span></div></div></a>
-      <a class="pool-card" href="../../characters/suited-uc/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/Suited-UC.png" alt="Suited (Unbridled Curiosity)"><div class="pool-info"><div class="pool-name">Suited</div><div class="pool-variant">Unbridled Curiosity</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-blunt">blunt</span></div></div></a>
-      <a class="pool-card" href="../../characters/wang-meixing-nwc/"><div class="pool-stars">★★★★★</div><img src="../../Kn8 Characters/WangMeixing-NWC.png" alt="Wang Meixing (Negotiator of Wit and Charm)"><div class="pool-info"><div class="pool-name">Wang Meixing</div><div class="pool-variant">Negotiator of Wit and Charm</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-shot">shot</span><span class="tag tag-lightning">lightning</span></div></div></a>
+      <a class="pool-card" href="../../characters/suited-uc/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/Suited-UC.png" alt="Suited (Unbridled Curiosity)"><div class="pool-info"><div class="pool-name">Suited</div><div class="pool-variant">Unbridled Curiosity</div><div class="pool-tags"><span class="tag tag-attacker">attacker</span><span class="tag tag-blunt">blunt</span></div></div></a>
+      <a class="pool-card" href="../../characters/wang-meixing-nwc/"><div class="pool-stars">★★★★★</div><div class="pool-rot">ROTATING</div><img src="../../Kn8 Characters/WangMeixing-NWC.png" alt="Wang Meixing (Negotiator of Wit and Charm)"><div class="pool-info"><div class="pool-name">Wang Meixing</div><div class="pool-variant">Negotiator of Wit and Charm</div><div class="pool-tags"><span class="tag tag-supporter">supporter</span><span class="tag tag-shot">shot</span><span class="tag tag-lightning">lightning</span></div></div></a>
       </div>
       <img class="duel-img" src="../../Duel/duel-gacha.jpg" alt="DUEL Gacha featured characters" data-full="../../Duel/duel-gacha.jpg">
-      <div class="duel-cap">// DUEL GACHA FEATURED CHARACTERS — official preview (work in progress)</div>
+      <div class="duel-cap">// DUEL GACHA FEATURED CHARACTERS — official preview</div>
+      <p class="guide-text"><strong>Rotating weapons:</strong> SH-Iuggnil, GS-Oyamatsumi, Lc-0039, AR-Xmas 25, AR-Gnijiluh, Lc-Anorollal, HM-Eporhtnacyl, AW-Kokyab, SB-7137.</p>
     </div>
   </div>
 
