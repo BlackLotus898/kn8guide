@@ -1,6 +1,42 @@
 {
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-21",
   "announcements": [
+    {
+      "id": "2026-12-21-official-1004591-regarding-currently-confirmed-issues",
+      "date": "2026-12-21",
+      "type": "game",
+      "title": "Regarding Currently Confirmed Issues",
+      "summary": "This content is currently being translated We will update it as soon as the translation is finished. Thank you for your patience and understanding. いつも『怪獣８号 THE GAME』をプレイいただき、ありがとうございます。 2026-12-21T03:00:00Z より不具合が発生しております。 不具合への対応のため、緊急メンテナンスを実施しております。 プレイヤーの皆さまには、ご迷惑をおかけしておりますこ",
+      "link": "https://info.kj8-thegame.com/news/1004591?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004591?language=en",
+      "source": "official",
+      "autoAdded": true
+    },
+    {
+      "id": "2026-12-21-official-1004655-duel-gacha-now-available",
+      "date": "2026-12-21",
+      "type": "game",
+      "title": "DUEL Gacha Now Available!",
+      "summary": "DUEL Gacha Overview The DUEL Gacha is a gacha that can be performed using DUEL Gacha Tickets. DUEL Gacha Tickets can be exchanged in the Shop using DUEL Points earned in DUEL. *You cannot earn any Gacha Medals from this gacha. *This gacha can only be performed using DUEL Gacha Ti",
+      "link": "https://info.kj8-thegame.com/news/1004655?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004655?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "category": "gacha"
+    },
+    {
+      "id": "2026-12-21-official-1004650-duel-season-0-now-available",
+      "date": "2026-12-21",
+      "type": "game",
+      "title": "DUEL Season 0 Now Available!",
+      "summary": "Overview DUEL Season 0 has come online as of 2026-12-21T03:00:00Z . DUEL is a PvP mode where you battle against squads set up by other players and compete for a top ranking. Experiment with combinations of characters, Support Effects, and plates (PLT) to claim victory! DUEL Point",
+      "link": "https://info.kj8-thegame.com/news/1004650?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004650?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "image": "https://asset.kj8-thegame.com/info/production/content/1004650/91652091c88d630fbefe8311d286bdc8.jpg?Expires=1797910060&Signature=IJz9QkssPoO-uo6gLVcU6B302hQ-2JmxTRb26~1j3IcmW6ooIbYrKryHajRQKdsiYw5u5aNzrtzfQ5-yFNJym8969NwhERbpg-W3OXVnGOXggb0tl07krQ6u8rhsFMmEyD9msepcKU6AXCz1i85l1BuNs2mdY-jxBXpewcRXOAy~bL6OBjbBEtHuOJzsgKyGx7KP~38zUAJ5buL~7WGDU9TRaQlsXu0ttYhudW73Tp4gJUUz1SIXiUYhZO77TlimZhw2SlLJlC8krj90juzo2TACsrH7oTAl0iEq-nwnwAkPpOSM5yNA2rISSdus1lkdBC1tZRJli2ALF4~oeUE5Hg__&Key-Pair-Id=K22LOBLWI3HWJQ",
+      "category": "event"
+    },
     {
       "id": "2026-12-19-official-1004640-training-unimaterial-2x-rewards-campaign-now-avail",
       "date": "2026-12-19",
