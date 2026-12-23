@@ -67,7 +67,7 @@
 <div class="page-header">
   <p class="page-label">// Schedule</p>
   <h1 class="page-title">Calendar</h1>
-  <p class="page-desc">Banners, events, campaigns and what's coming next, laid out on a timeline. Times are shown in Japan time (the game's clock) by default. Click any bar for details.</p>
+  <p class="page-desc">Banners, events, campaigns and what's coming next, laid out on a timeline. Times are shown in Japan time (the game's clock) by default; pick your own time zone from the dropdown. Click any bar for details.</p>
 </div>
 <div class="page">
   <div class="cal-controls">
@@ -79,7 +79,7 @@
     <button class="cal-btn" id="prevWeek">◀ Week</button>
     <button class="cal-btn" id="thisWeek">Today</button>
     <button class="cal-btn" id="nextWeek">Week ▶</button>
-    <button class="cal-btn" id="zoneBtn">Time: JST</button>
+    <select class="cal-btn" id="zoneSel" aria-label="Time zone"></select>
   </div>
   <div class="cal-wrap"><div class="cal-scroll" id="scroll"><div class="cal-inner" id="inner"></div></div></div>
   <div class="cal-legend">
@@ -97,13 +97,19 @@
 <script src="entries.js"></script>
 <script>
 const DAY = 86400000, R0 = Date.UTC(2026, 10, 13), DAYS = 67;
-let zone = 'jst', tab = 'gacha', selected = null;
+const ZONES = [['Asia/Tokyo','JST (Japan, game time)'],['America/New_York','Eastern (ET)'],['America/Chicago','Central (CT)'],['America/Denver','Mountain (MT)'],['America/Phoenix','Arizona (MST)'],['America/Los_Angeles','Pacific (PT)'],['America/Anchorage','Alaska (AKT)'],['Pacific/Honolulu','Hawaii (HST)'],['Europe/London','UK (GMT/BST)'],['Europe/Paris','Central Europe (CET)'],['Australia/Sydney','Sydney (AEDT)'],['UTC','UTC'],['local','My device time']];
+let zone = 'Asia/Tokyo', tab = 'gacha', selected = null;
 const DW = () => (window.innerWidth < 700 ? 60 : 78);
-const off = () => zone === 'jst' ? 540 * 60000 : -new Date().getTimezoneOffset() * 60000;
+const zoneId = () => zone === 'local' ? (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC') : zone;
+function offAt(ts) {
+  const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: zoneId(), hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(ts)).forEach(x => p[x.type] = +x.value);
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ts / 1000) * 1000;
+}
+const off = () => offAt(Date.now());
 const px = ts => (ts + off() - R0) / DAY * DW();
 const T = s => Date.parse(s);
-const tzName = () => zone === 'jst' ? 'JST' : (Intl.DateTimeFormat().resolvedOptions().timeZone || 'local');
-const fmt = ts => new Date(ts).toLocaleString('en-US', { timeZone: zone === 'jst' ? 'Asia/Tokyo' : undefined, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const tzName = () => new Intl.DateTimeFormat('en-US', { timeZone: zoneId(), timeZoneName: 'short' }).formatToParts(new Date()).find(x => x.type === 'timeZoneName').value;
+const fmt = ts => new Date(ts).toLocaleString('en-US', { timeZone: zoneId(), month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const fmtEnd = ts => fmt(Math.round(ts / 60000) * 60000);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isImg = s => /\.(png|jpg)$/.test(s);
@@ -156,7 +162,6 @@ function render() {
   const todayLbl = 'Today ' + String(td.getUTCDate()).padStart(2, '0') + '/' + String(td.getUTCMonth() + 1).padStart(2, '0');
   inner.innerHTML = '<div class="cal-head">' + months + head + '</div><div class="cal-grid">' + grid + '</div><div class="cal-rows">' + rows + '</div>' +
     '<div class="cal-today' + (tx < 90 ? ' rightlabel' : '') + '" style="left:' + tx + 'px"><span>' + todayLbl + '</span></div>';
-  document.getElementById('zoneBtn').textContent = 'Time: ' + (zone === 'jst' ? 'JST' : 'My time');
   if (selected) showDetail(selected);
 }
 
@@ -189,7 +194,11 @@ document.addEventListener('click', e => {
 document.getElementById('prevWeek').onclick = () => document.getElementById('scroll').scrollBy({ left: -7 * DW(), behavior: 'smooth' });
 document.getElementById('nextWeek').onclick = () => document.getElementById('scroll').scrollBy({ left: 7 * DW(), behavior: 'smooth' });
 document.getElementById('thisWeek').onclick = () => scrollToDay(Date.now());
-document.getElementById('zoneBtn').onclick = () => { zone = zone === 'jst' ? 'local' : 'jst'; render(); };
+const zs = document.getElementById('zoneSel');
+zs.innerHTML = ZONES.map(z => '<option value="' + z[0] + '">' + z[1] + '</option>').join('');
+try { const s = localStorage.getItem('k8-cal-zone'); if (s && ZONES.some(z => z[0] === s)) zone = s; } catch (e) {}
+zs.value = zone;
+zs.onchange = () => { zone = zs.value; try { localStorage.setItem('k8-cal-zone', zone); } catch (e) {} render(); scrollToDay(Date.now()); };
 window.addEventListener('resize', render);
 render();
 document.getElementById('scroll').scrollLeft = Math.max(0, px(Date.now()) - document.getElementById('scroll').clientWidth * 0.2);
