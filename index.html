@@ -390,6 +390,15 @@
   .ann-banner-close:hover { color: var(--text); }
 
   /* LATEST NEWS SECTION */
+  .week-section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .week-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; }
+  .week-item { display: flex; align-items: center; gap: .8rem; text-decoration: none; border: 1px solid var(--border); background: var(--panel); padding: .7rem .9rem; border-left: 4px solid var(--cyan); }
+  .week-item:hover { border-color: var(--text); }
+  .week-item.k-limited { border-left-color: #cf6a30; } .week-item.k-new { border-left-color: #c93548; } .week-item.k-rerun { border-left-color: #7a3fd0; } .week-item.k-duel { border-left-color: #b9bf2a; }
+  .week-item.k-event { border-left-color: #b8a323; } .week-item.k-campaign { border-left-color: #2f9a4b; } .week-item.k-story { border-left-color: #3a7fd0; }
+  .week-item img, .week-item .wi { width: 38px; height: 38px; border-radius: 4px; object-fit: cover; object-position: center top; background: #0b1220; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex: none; }
+  .week-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: .5px; color: #fff; line-height: 1.15; }
+  .week-when { font-family: 'Share Tech Mono', monospace; font-size: .62rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
   .news-section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
   .news-header-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.4rem; flex-wrap: wrap; gap: .6rem; }
   .news-view-all { font-family: 'Share Tech Mono', monospace; font-size: .7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--cyan); text-decoration: none; }
@@ -456,6 +465,42 @@
     </div>
   </div>
 </section>
+
+<hr class="rule">
+
+<!-- THIS WEEK -->
+<section class="week-section" id="weekSection" style="display:none;">
+  <div class="container">
+    <div class="news-header-row">
+      <div>
+        <p class="section-label">// This Week</p>
+        <h2 class="section-title" style="margin:0;">Live &amp; Coming Up</h2>
+      </div>
+      <a href="calendar/" class="news-view-all">Full Calendar →</a>
+    </div>
+    <div class="week-list" id="weekList"></div>
+  </div>
+</section>
+<script src="calendar/entries.js"></script>
+<script>
+(function(){
+  if (typeof ENTRIES === 'undefined') return;
+  const now = Date.now(), wk = now + 7*86400000, T = s => Date.parse(s);
+  const fmt = ts => new Date(ts).toLocaleString('en-US',{timeZone:'Asia/Tokyo',month:'short',day:'numeric'});
+  const live = ENTRIES.filter(e => T(e.start) <= now && (!e.end || T(e.end) >= now) && e.cat !== 'campaign' || (T(e.start) <= now && e.end && T(e.end) >= now));
+  const soon = ENTRIES.filter(e => T(e.start) > now && T(e.start) <= wk);
+  const items = [];
+  live.filter(e => e.end).forEach(e => items.push({e, when: 'LIVE · ends ' + fmt(T(e.end)) + ' JST', o: T(e.end)}));
+  soon.forEach(e => items.push({e, when: 'Starts ' + fmt(T(e.start)) + ' JST', o: T(e.start) + 1e13}));
+  items.sort((a,b) => a.o - b.o);
+  if (!items.length) return;
+  document.getElementById('weekList').innerHTML = items.slice(0,8).map(i => {
+    const e = i.e, img = /\.(png|jpg)$/.test(e.icon) ? '<img src="Kn8 Characters/' + e.icon + '" alt="">' : '<span class="wi">' + e.icon + '</span>';
+    return '<a class="week-item k-' + e.kind + '" href="calendar/">' + img + '<div><div class="week-name">' + e.name + '</div><div class="week-when">' + i.when + '</div></div></a>';
+  }).join('');
+  document.getElementById('weekSection').style.display = '';
+})();
+</script>
 
 <hr class="rule">
 

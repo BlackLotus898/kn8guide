@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar — K8 GUIDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../char-styles.css">
+<style>
+  .page-header { padding: 3.5rem 2rem 0; max-width: 1300px; margin: 0 auto; }
+  .page-label { font-family: 'Share Tech Mono', monospace; font-size: .7rem; letter-spacing: 5px; text-transform: uppercase; color: var(--red); margin-bottom: .6rem; }
+  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: 3px; color: #fff; line-height: 1; }
+  .page-desc { margin-top: .6rem; color: var(--muted); font-size: 1.05rem; max-width: 680px; }
+  .page { max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem 6rem; }
+  .cal-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+  .cal-controls .spacer { flex: 1; }
+  .cal-btn { padding: .5rem 1.1rem; font-family: 'Share Tech Mono', monospace; font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; }
+  .cal-btn:hover { color: var(--text); }
+  .cal-btn.active { color: var(--cyan); border-color: var(--cyan); background: rgba(0,212,255,.06); }
+  .cal-wrap { border: 1px solid var(--border); background: var(--panel); position: relative; }
+  .cal-scroll { overflow-x: auto; overflow-y: hidden; }
+  .cal-inner { position: relative; }
+  .cal-head { position: relative; height: 62px; border-bottom: 1px solid var(--border); background: var(--dark); }
+  .cal-month { position: absolute; top: 4px; font-family: 'Share Tech Mono', monospace; font-size: .65rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; padding-left: 6px; white-space: nowrap; }
+  .cal-day { position: absolute; top: 24px; height: 36px; text-align: center; font-family: 'Share Tech Mono', monospace; color: var(--muted); border-left: 1px solid var(--border); }
+  .cal-day b { display: block; font-size: .9rem; color: #fff; font-weight: 400; line-height: 1.3; }
+  .cal-day span { font-size: .55rem; letter-spacing: 1px; }
+  .cal-day.mon { border-left-color: rgba(0,212,255,.5); }
+  .cal-day.wknd b { color: #7a8aa0; }
+  .cal-grid { position: absolute; top: 62px; bottom: 0; left: 0; right: 0; pointer-events: none; }
+  .cal-grid i { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(30,45,69,.7); }
+  .cal-grid i.mon { border-left-color: rgba(0,212,255,.35); }
+  .cal-rows { position: relative; padding: 6px 0; min-height: 120px; }
+  .cal-row { position: relative; height: 56px; }
+  .cal-bar { position: absolute; top: 6px; height: 44px; border-radius: 6px; display: flex; overflow: hidden; cursor: pointer; text-decoration: none; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); transition: filter .15s; }
+  .cal-bar:hover, .cal-bar.sel { filter: brightness(1.18); outline: 2px solid #fff; z-index: 3; }
+  .cal-seg { height: 100%; position: relative; flex: none; }
+  .cal-seg.ex { opacity: .38; border-left: 2px dashed rgba(255,255,255,.7); }
+  .cal-label { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: .6rem; padding: 0 .6rem; font-family: 'Share Tech Mono', monospace; font-size: .78rem; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .cal-label img { width: 30px; height: 30px; object-fit: cover; object-position: center top; border: 1px solid rgba(0,0,0,.5); background: #000; border-radius: 4px; }
+  .cal-label .ico, .cal-out .ico { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: rgba(0,0,0,.35); border-radius: 4px; }
+  .cal-out { position: absolute; top: 6px; height: 44px; display: flex; align-items: center; gap: .5rem; padding-left: .5rem; font-family: 'Share Tech Mono', monospace; font-size: .74rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text); white-space: nowrap; pointer-events: none; }
+  .cal-bar.open { border-radius: 6px 22px 22px 6px; }
+  .cal-bar.clip-r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .cal-bar.clip-r::after { content: '▸▸'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); letter-spacing: -2px; font-size: .9rem; }
+  .k-limited { background: #cf6a30; } .k-new { background: #c93548; } .k-rerun { background: #7a3fd0; } .k-duel { background: #b9bf2a; color: #101406; }
+  .k-event { background: #b8a323; color: #14110a; } .k-campaign { background: #2f9a4b; } .k-story { background: #3a7fd0; }
+  .k-duel .cal-label, .k-event .cal-label { text-shadow: none; }
+  .cal-today { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff4d4d; z-index: 4; pointer-events: none; }
+  .cal-today span { position: absolute; top: 4px; left: -2px; transform: translateX(-100%); margin-left: -4px; background: #ff4d4d; color: #fff; font-family: 'Share Tech Mono', monospace; font-size: .62rem; letter-spacing: 1px; padding: .15rem .5rem; border-radius: 10px; white-space: nowrap; }
+  .cal-today.rightlabel span { transform: none; margin-left: 6px; }
+  .cal-empty { padding: 2rem; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: .75rem; letter-spacing: 1px; color: var(--muted); }
+  .cal-detail { margin-top: 1rem; border: 1px solid var(--border); border-left: 3px solid var(--cyan); background: var(--panel); padding: 1rem 1.3rem; min-height: 4rem; color: var(--muted); font-size: .95rem; }
+  .cal-detail h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: #fff; margin: 0 0 .3rem; }
+  .cal-detail dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; font-family: 'Share Tech Mono', monospace; font-size: .74rem; letter-spacing: 1px; margin: .4rem 0; }
+  .cal-detail dt { color: var(--muted); } .cal-detail dd { color: var(--text); margin: 0; }
+  .cal-detail a { color: var(--cyan); }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-family: 'Share Tech Mono', monospace; font-size: .65rem; letter-spacing: 1px; color: var(--muted); }
+  .cal-legend span i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -2px; }
+  .cal-note { margin-top: 1rem; font-family: 'Share Tech Mono', monospace; font-size: .65rem; letter-spacing: 1px; color: var(--muted); }
+</style>
+</head>
+<body>
+<nav id="main-nav"></nav>
+<script src="../nav.js"></script>
+<div class="page-header">
+  <p class="page-label">// Schedule</p>
+  <h1 class="page-title">Calendar</h1>
+  <p class="page-desc">Banners, events, campaigns and what's coming next, laid out on a timeline. Times are shown in Japan time (the game's clock) by default. Click any bar for details.</p>
+</div>
+<div class="page">
+  <div class="cal-controls">
+    <button class="cal-btn active" data-tab="gacha">Gachas</button>
+    <button class="cal-btn" data-tab="event">Events</button>
+    <button class="cal-btn" data-tab="campaign">Campaigns</button>
+    <button class="cal-btn" data-tab="upcoming">Upcoming</button>
+    <span class="spacer"></span>
+    <button class="cal-btn" id="prevWeek">◀ Week</button>
+    <button class="cal-btn" id="thisWeek">Today</button>
+    <button class="cal-btn" id="nextWeek">Week ▶</button>
+    <button class="cal-btn" id="zoneBtn">Time: JST</button>
+  </div>
+  <div class="cal-wrap"><div class="cal-scroll" id="scroll"><div class="cal-inner" id="inner"></div></div></div>
+  <div class="cal-legend">
+    <span><i class="k-limited"></i>Limited pickup</span><span><i class="k-new"></i>New pickup</span><span><i class="k-rerun"></i>Rerun</span><span><i class="k-duel"></i>DUEL</span><span><i class="k-event"></i>Event</span><span><i class="k-campaign"></i>Campaign</span><span><i class="k-story"></i>Story</span>
+    <span>Faded section after a bar = medal exchange / reward claim period</span><span>Pointed bar = end date not announced yet</span>
+  </div>
+  <div class="cal-detail" id="detail">Click a bar to see its dates.</div>
+  <p class="cal-note">// Dates come from official announcements and the developer roadmap. Roadmap-only items show just their start day. Subject to change. <a href="../roadmap/" style="color:var(--cyan);">See the full roadmap</a>.</p>
+</div>
+<footer>
+  <p>K8GUIDE — Fan-made strategy reference for Kaiju No. 8 The Game</p>
+  <p style="margin-top:.5rem;">Created by Lotus &nbsp;·&nbsp; <a href="https://discord.com/users/black_lotus88" target="_blank">Discord</a></p>
+  <p style="margin-top:.5rem;">© Naoya Matsumoto / SHUEISHA &nbsp;·&nbsp; Game by Akatsuki Games Inc. &nbsp;·&nbsp; This site is not affiliated with the official game.</p>
+</footer>
+<script src="entries.js"></script>
+<script>
+const DAY = 86400000, R0 = Date.UTC(2026, 10, 13), DAYS = 67;
+let zone = 'jst', tab = 'gacha', selected = null;
+const DW = () => (window.innerWidth < 700 ? 60 : 78);
+const off = () => zone === 'jst' ? 540 * 60000 : -new Date().getTimezoneOffset() * 60000;
+const px = ts => (ts + off() - R0) / DAY * DW();
+const T = s => Date.parse(s);
+const tzName = () => zone === 'jst' ? 'JST' : (Intl.DateTimeFormat().resolvedOptions().timeZone || 'local');
+const fmt = ts => new Date(ts).toLocaleString('en-US', { timeZone: zone === 'jst' ? 'Asia/Tokyo' : undefined, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const fmtEnd = ts => fmt(Math.round(ts / 60000) * 60000);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const isImg = s => /\.(png|jpg)$/.test(s);
+
+function list() {
+  const now = Date.now();
+  const l = ENTRIES.filter(e => tab === 'upcoming' ? T(e.start) > now : e.cat === tab);
+  return l.sort((a, b) => T(a.start) - T(b.start));
+}
+
+function render() {
+  const dw = DW(), W = DAYS * dw, inner = document.getElementById('inner');
+  inner.style.width = W + 'px';
+  let head = '', grid = '', months = '';
+  const names = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  let lastMonth = -1;
+  for (let i = 0; i < DAYS; i++) {
+    const d = new Date(R0 + i * DAY), dow = d.getUTCDay(), m = d.getUTCMonth();
+    const cls = (dow === 1 ? ' mon' : '') + (dow === 0 || dow === 6 ? ' wknd' : '');
+    head += '<div class="cal-day' + cls + '" style="left:' + i * dw + 'px;width:' + dw + 'px"><b>' + d.getUTCDate() + '</b><span>' + names[dow] + '</span></div>';
+    grid += '<i class="' + (dow === 1 ? 'mon' : '') + '" style="left:' + i * dw + 'px"></i>';
+    if (m !== lastMonth) {
+      months += '<div class="cal-month" style="left:' + i * dw + 'px">' + d.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) + '</div>';
+      lastMonth = m;
+    }
+  }
+  const items = list();
+  let rows = '';
+  items.forEach(e => {
+    const s = px(T(e.start)), known = !!e.end;
+    const endTs = known ? T(e.end) : T(e.start) + DAY;
+    const mainEnd = px(endTs), totalEnd = e.ex ? px(T(e.ex)) : mainEnd;
+    const left = Math.max(0, s), right = Math.min(W, totalEnd);
+    if (right <= 0 || left >= W) { rows += '<div class="cal-row"></div>'; return; }
+    const clipR = totalEnd > W;
+    const width = Math.max(right - left, 26);
+    const mainW = Math.max(Math.min(mainEnd, W) - left, 26);
+    const icon = isImg(e.icon) ? '<img src="../Kn8 Characters/' + e.icon + '" alt="">' : '<span class="ico">' + e.icon + '</span>';
+    const label = '<span class="cal-label">' + icon + '<span>' + esc(e.name) + '</span></span>';
+    const narrow = mainW < 210;
+    const segEx = e.ex && width > mainW ? '<div class="cal-seg ex" style="width:' + (width - mainW) + 'px;background:inherit"></div>' : '';
+    rows += '<div class="cal-row">' +
+      '<a class="cal-bar k-' + e.kind + (known ? '' : ' open') + (clipR ? ' clip-r' : '') + (selected === e.id ? ' sel' : '') + '" data-id="' + e.id + '" href="#" style="left:' + left + 'px;width:' + width + 'px">' +
+      '<div class="cal-seg" style="width:' + mainW + 'px;background:inherit">' + (narrow ? '' : label) + '</div>' + segEx + '</a>' +
+      (narrow ? '<div class="cal-out" style="left:' + (left + width) + 'px">' + (isImg(e.icon) ? '<img src="../Kn8 Characters/' + e.icon + '" alt="" style="width:30px;height:30px;border-radius:4px;object-fit:cover;object-position:center top">' : '<span class="ico">' + e.icon + '</span>') + '<span>' + esc(e.name) + '</span></div>' : '') +
+      '</div>';
+  });
+  if (!items.length) rows = '<div class="cal-empty">// NOTHING SCHEDULED HERE YET</div>';
+  const now = Date.now(), tx = px(now), td = new Date(now + off());
+  const todayLbl = 'Today ' + String(td.getUTCDate()).padStart(2, '0') + '/' + String(td.getUTCMonth() + 1).padStart(2, '0');
+  inner.innerHTML = '<div class="cal-head">' + months + head + '</div><div class="cal-grid">' + grid + '</div><div class="cal-rows">' + rows + '</div>' +
+    '<div class="cal-today' + (tx < 90 ? ' rightlabel' : '') + '" style="left:' + tx + 'px"><span>' + todayLbl + '</span></div>';
+  document.getElementById('zoneBtn').textContent = 'Time: ' + (zone === 'jst' ? 'JST' : 'My time');
+  if (selected) showDetail(selected);
+}
+
+function showDetail(id) {
+  const e = ENTRIES.find(x => x.id === id); if (!e) return;
+  selected = id;
+  const rows = [['Starts', fmt(T(e.start))], ['Ends', e.end ? fmtEnd(T(e.end)) : 'Not announced yet']];
+  if (e.ex) rows.push([e.cat === 'gacha' ? 'Medal exchange until' : 'Claim until', fmtEnd(T(e.ex))]);
+  document.getElementById('detail').innerHTML = '<h3>' + esc(e.name) + '</h3>' + (e.sub ? '<div>' + esc(e.sub) + '</div>' : '') +
+    '<dl>' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + ' (' + esc(tzName()) + ')</dd>').join('') + '</dl>' +
+    (e.link ? '<a href="../' + e.link + '">Open page →</a>' : '');
+  document.querySelectorAll('.cal-bar').forEach(b => b.classList.toggle('sel', b.dataset.id === id));
+}
+
+function scrollToDay(ts) {
+  const sc = document.getElementById('scroll');
+  sc.scrollTo({ left: Math.max(0, px(ts) - sc.clientWidth * 0.2), behavior: 'smooth' });
+}
+
+document.addEventListener('click', e => {
+  const bar = e.target.closest('.cal-bar');
+  if (bar) { e.preventDefault(); showDetail(bar.dataset.id); return; }
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) {
+    tab = tabBtn.dataset.tab;
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b === tabBtn));
+    render(); scrollToDay(Date.now());
+  }
+});
+document.getElementById('prevWeek').onclick = () => document.getElementById('scroll').scrollBy({ left: -7 * DW(), behavior: 'smooth' });
+document.getElementById('nextWeek').onclick = () => document.getElementById('scroll').scrollBy({ left: 7 * DW(), behavior: 'smooth' });
+document.getElementById('thisWeek').onclick = () => scrollToDay(Date.now());
+document.getElementById('zoneBtn').onclick = () => { zone = zone === 'jst' ? 'local' : 'jst'; render(); };
+window.addEventListener('resize', render);
+render();
+document.getElementById('scroll').scrollLeft = Math.max(0, px(Date.now()) - document.getElementById('scroll').clientWidth * 0.2);
+</script>
+</body>
+</html>

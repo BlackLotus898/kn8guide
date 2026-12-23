@@ -1,0 +1,35 @@
+// ── ADD OR EDIT ENTRIES HERE ─────────────────────────────────────────────
+// Times are UTC (Z). Japan time = UTC+9, so 03:00Z = 12:00 JST.
+// cat: gacha | event | campaign   kind: limited | new | rerun | duel | event | campaign | story
+// end: null when the end date isn't announced.  ex: end of medal exchange / reward claim period (optional).
+// icon: character image file in /Kn8 Characters/ (gachas) or an emoji.  link: page path from the site root.
+const ENTRIES = [
+  // Gachas
+  { id:'jugo', name:'Jugo Ogata', cat:'gacha', kind:'new', start:'2026-11-15T03:00:00Z', end:'2026-12-02T02:59:59Z', ex:'2026-12-09T02:59:59Z', icon:'JugoOgata-COTFD.png', link:'characters/jugo-ogata-cotfd/', sub:'Captain of the Fourth Division' },
+  { id:'defender', name:'Defender Gacha', cat:'gacha', kind:'rerun', start:'2026-11-22T03:00:00Z', end:'2026-12-08T02:59:59Z', ex:'2026-12-15T02:59:59Z', icon:'IsaoShinomiya-TUIW.png', link:'banners/', sub:'7 ★5 Defenders' },
+  { id:'zoee', name:'Zoee Wanderfalke', cat:'gacha', kind:'limited', start:'2026-12-01T03:00:00Z', end:'2026-12-23T02:59:59Z', ex:'2026-12-30T02:59:59Z', icon:'ZoeeWanderfalke-RC.png', link:'characters/zoee-wanderfalke-rc/', sub:'Red Christmas' },
+  { id:'sagan', name:'Sagan Shinomiya', cat:'gacha', kind:'new', start:'2026-12-10T03:00:00Z', end:'2026-12-29T02:59:59Z', ex:'2027-01-05T02:59:59Z', icon:'SaganShinomiya-CF.png', link:'characters/sagan-shinomiya-cf/', sub:'Christmas Frontline' },
+  { id:'kikoru', name:'Kikoru Shinomiya', cat:'gacha', kind:'rerun', start:'2026-12-13T03:00:00Z', end:'2026-12-30T02:59:59Z', ex:'2027-01-06T02:59:59Z', icon:'KikoruShinomiya-WR.png', link:'characters/kikoru-shinomiya-wr/', sub:'Waterside Respite (rerun)' },
+  { id:'mina', name:'Mina Ashiro', cat:'gacha', kind:'limited', start:'2026-12-18T03:00:00Z', end:'2027-01-08T02:59:59Z', ex:'2027-01-15T02:59:59Z', icon:'MinaAshiro-HS.png', link:'characters/mina-ashiro-hs/', sub:'Helper Santa' },
+  { id:'duelgacha', name:'DUEL Gacha', cat:'gacha', kind:'duel', start:'2026-12-21T03:00:00Z', end:'2027-06-08T02:59:59Z', ex:null, icon:'⚔️', link:'gameguide/duel/', sub:'Tickets only, rotating lineup' },
+  // Events
+  { id:'duel0', name:'DUEL Season 0', cat:'event', kind:'duel', start:'2026-12-21T03:00:00Z', end:'2027-01-03T14:59:59Z', ex:'2027-01-04T14:59:59Z', icon:'⚔️', link:'gameguide/duel/', sub:'Rewards claimable until Jan 4' },
+  { id:'santa1', name:'Santa CLOZER, Deploy! Part 1', cat:'event', kind:'event', start:'2026-12-01T03:00:00Z', end:null, icon:'🎄', link:'gameguide/events/' },
+  { id:'fba-ltd', name:'Fierce Battle Area (Limited)', cat:'event', kind:'event', start:'2026-12-04T03:00:00Z', end:'2027-01-03T02:59:59Z', icon:'👹', link:'gameguide/events/' },
+  { id:'fba-ice', name:'Fierce Battle Area (Attribute): Ice', cat:'event', kind:'event', start:'2026-12-07T03:00:00Z', end:null, icon:'🧊', link:'gameguide/events/', sub:'Permanent, no end date' },
+  { id:'rush', name:'Kaiju Rush', cat:'event', kind:'event', start:'2026-12-10T03:00:00Z', end:'2026-12-24T02:59:59Z', sub:'Areas unlock every 2 days (Dec 10, 12, 14, 16)', icon:'🌀', link:'gameguide/events/' },
+  { id:'conquest', name:'Large Conquest: Snowy Night Flare', cat:'event', kind:'event', start:'2026-12-16T03:00:00Z', end:'2027-01-12T02:59:59Z', icon:'🏔️', link:'gameguide/events/' },
+  { id:'santa2', name:'Santa CLOZER, Deploy! Part 2', cat:'event', kind:'event', start:'2026-12-18T03:00:00Z', end:'2026-12-31T14:59:59Z', ex:'2027-01-08T02:59:59Z', sub:'Event exchange until Jan 8', icon:'🎄', link:'gameguide/events/' },
+  { id:'score', name:'Score Battle 2', cat:'event', kind:'event', start:'2026-12-22T03:00:00Z', end:'2026-12-31T14:59:59Z', icon:'🏆', link:'gameguide/events/' },
+  { id:'dsd4', name:'Dimensional Swarm Disaster Season 4', cat:'event', kind:'event', start:'2026-12-23T03:00:00Z', end:'2027-01-22T02:59:59Z', ex:'2027-01-27T03:00:00Z', icon:'🌌', link:'gameguide/dimensional-swarm-disaster/' },
+  { id:'raid', name:'Raid Battle', cat:'event', kind:'event', start:'2026-12-24T03:00:00Z', end:null, icon:'💥', link:'gameguide/events/' },
+  { id:'frontline', name:'Defense Frontline', cat:'event', kind:'event', start:'2026-12-26T03:00:00Z', end:null, icon:'🛡️', link:'gameguide/events/' },
+  { id:'story', name:'Main Story Part 2 Chapter 3', cat:'event', kind:'story', start:'2027-01-01T03:00:00Z', end:null, icon:'📖', link:'gameguide/story/' },
+  // Campaigns
+  { id:'c-manual', name:'2x Training: Defense Force Manual', cat:'campaign', kind:'campaign', start:'2026-12-01T03:00:00Z', end:null, icon:'📘', link:'gameguide/events/' },
+  { id:'c-role', name:'2x Training: Role Material', cat:'campaign', kind:'campaign', start:'2026-12-10T03:00:00Z', end:null, icon:'📘', link:'gameguide/events/' },
+  { id:'c-uni', name:'2x Training: Unimaterial', cat:'campaign', kind:'campaign', start:'2026-12-19T19:00:00Z', end:'2026-12-31T18:59:59Z', icon:'📘', link:'gameguide/events/' },
+  { id:'c-login2', name:'Santa CLOZER Part 2 Login Bonus', cat:'campaign', kind:'campaign', start:'2026-12-18T03:00:00Z', end:'2026-12-31T18:59:59Z', icon:'🎁', link:'gameguide/events/', sub:'Home background, up to 10 Pickup Tickets, 1 Stamina Jelly' },
+  { id:'c-xmas', name:'Christmas Gift Login Bonus', cat:'campaign', kind:'campaign', start:'2026-12-21T19:00:00Z', end:'2026-12-31T18:59:59Z', sub:'Home background + up to 10 Pickup Tickets', icon:'🎁', link:'gameguide/events/' },
+  { id:'c-tickets', name:'8 Free Pulls: Daily Gacha Ticket Login Bonus', cat:'campaign', kind:'campaign', start:'2026-12-26T03:00:00Z', end:null, icon:'🎟️', link:'gameguide/gacha/' }
+];
