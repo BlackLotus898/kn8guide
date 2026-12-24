@@ -22,7 +22,7 @@ const ENTRIES = [
   { id:'santa2', name:'Santa CLOZER, Deploy! Part 2', cat:'event', kind:'event', start:'2026-12-18T03:00:00Z', end:'2026-12-31T14:59:59Z', ex:'2027-01-08T02:59:59Z', sub:'Event exchange until Jan 8', icon:'🎄', link:'gameguide/events/' },
   { id:'score', name:'Score Battle 2', cat:'event', kind:'event', start:'2026-12-22T03:00:00Z', end:'2026-12-31T14:59:59Z', icon:'🏆', link:'gameguide/events/' },
   { id:'dsd4', name:'Dimensional Swarm Disaster Season 4', cat:'event', kind:'event', start:'2026-12-23T03:00:00Z', end:'2027-01-22T02:59:59Z', ex:'2027-01-27T03:00:00Z', icon:'🌌', link:'gameguide/dimensional-swarm-disaster/' },
-  { id:'raid', name:'Raid Battle', cat:'event', kind:'event', start:'2026-12-24T03:00:00Z', end:null, icon:'💥', link:'gameguide/events/' },
+  { id:'raid', name:'Raid Battle: Kaiju A', cat:'event', kind:'event', start:'2026-12-24T03:00:00Z', end:null, icon:'💥', link:'gameguide/events/', sub:'Runs until the Boss Kaiju is defeated; end time announced later. Ranking rewards mailed from Jan 4 18:00 JST.' },
   { id:'frontline', name:'Defense Frontline', cat:'event', kind:'event', start:'2026-12-26T03:00:00Z', end:null, icon:'🛡️', link:'gameguide/events/' },
   { id:'story', name:'Main Story Part 2 Chapter 3', cat:'event', kind:'story', start:'2027-01-01T03:00:00Z', end:null, icon:'📖', link:'gameguide/story/' },
   // Campaigns
