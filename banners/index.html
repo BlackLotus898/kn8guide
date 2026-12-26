@@ -193,16 +193,15 @@
       </div>
       <div class="banner-info">
         <div class="banner-type">Gacha — Free Pulls</div>
-        <div class="banner-name">8 Free Pulls Daily Gacha<br><span class="banner-variant">New Year ticket gacha</span></div>
+        <div class="banner-name">8 Free Pulls Daily Gacha<br><span class="banner-variant">22 featured ★5 characters</span></div>
         <div class="banner-dates">
           <div>GACHA: <span>Dec 26, 2026 – Jan 18, 2027</span></div>
           <div>TICKET CLAIM: <span>Dec 26, 2026 – Jan 10, 2027 (1 per day, up to 10)</span></div>
         </div>
-        <div class="banner-weapon">⭐ <strong>Pickup Weapons:</strong> AR-6710, HM-Nohpyt, GG-Rinfaf, AR-Nahtaivel</div>
         <div class="banner-tags">
           <span class="tag tag-limited">Tickets only</span>
         </div>
-        <button type="button" class="banner-link" data-pool="free-pulls-8">View Characters (5) →</button>
+        <button type="button" class="banner-link" data-pool="free-pulls-8">View Characters (23) →</button>
       </div>
     </div>
 
@@ -347,7 +346,6 @@
           <div>BANNER: <span>Ended Dec 8, 2026</span></div>
           <div>MEDAL EXCHANGE: <span>Until Dec 15, 2026</span></div>
         </div>
-        <div class="banner-weapon">⭐ <strong>Featured Weapons:</strong> Fs-1002, SH-Iuggnil, Ax-Xmas 25, HM-Nohpyt, AR-Hgrumis, GS-Aremihc, HM-Ogopogo</div>
         <div class="banner-tags">
           <span class="tag tag-defender">Defender</span>
         </div>
@@ -1081,12 +1079,30 @@
   const BANNER_POOLS = {
     'free-pulls-8': {
       title: '8 Free Pulls Daily Gacha',
-      sub: '// SELECT PICKUP CHARACTERS IN THIS TICKET GACHA — CLICK A CHARACTER TO OPEN THEIR PAGE',
+      sub: '// FEATURED ★5 CHARACTERS (+1 ★4) — CLICK A CHARACTER TO OPEN THEIR PAGE',
       chars: [
-        { id:'soichiro-hoshina-kowj', name:'Soichiro Hoshina', variant:'Keystone of Western Japan', stars:5, cls:'supporter', types:['shot','slash'], elements:[], img:'SoichiroHoshina-KOWJ.png' },
-        { id:'aoi-kaguragi-fd', name:'Aoi Kaguragi', variant:'Fruits of Diligence', stars:5, cls:'defender', types:['blunt'], elements:[], img:'AoiKaguragi-FD.png' },
-        { id:'rin-shinonome-cfr', name:'Rin Shinonome', variant:'Cross-Forged Refinement', stars:5, cls:'attacker', types:['shot'], elements:['fire'], img:'RinShinonome-CFR.png' },
+        { id:'kn8-f98', name:'Kaiju No. 8', variant:'Fortitude 9.8', stars:5, cls:'attacker', types:['blunt'], elements:[], img:'KN8-F98.png' },
+        { id:'mina-ashiro-os', name:'Mina Ashiro', variant:'Off the Scale', stars:5, cls:'attacker', types:['shot'], elements:[], img:'MinaAshiro-OS.png' },
+        { id:'mina-ashiro-sc', name:'Mina Ashiro', variant:'Superb Combination', stars:5, cls:'attacker', types:['shot'], elements:[], img:'MinaAshiro-SC.png' },
         { id:'mina-ashiro-ds', name:'Mina Ashiro', variant:'Dazzling Splash', stars:5, cls:'attacker', types:['shot'], elements:['water'], img:'MinaAshiro-DS.png' },
+        { id:'reno-ichikawa-tcu', name:'Reno Ichikawa', variant:'The Compatible User', stars:5, cls:'attacker', types:['shot'], elements:['ice'], img:'RenoIchikawa-TCU.png' },
+        { id:'kikoru-shinomiya-glf', name:'Kikoru Shinomiya', variant:'Guiding Light of the Future', stars:5, cls:'attacker', types:['slash'], elements:[], img:'KikoruShinomiya-GLF.png' },
+        { id:'kikoru-shinomiya-tiw', name:'Kikoru Shinomiya', variant:'The Inherited Will', stars:5, cls:'attacker', types:['blunt'], elements:[], img:'KikoruShinomiya-TIW.png' },
+        { id:'kikoru-shinomiya-fpc', name:'Kikoru Shinomiya', variant:'Full-Power Christmas', stars:5, cls:'defender', types:['slash'], elements:[], img:'KikoruShinomiya-FPC.png' },
+        { id:'kikoru-shinomiya-ev', name:'Kikoru Shinomiya', variant:'Evolving Talent', stars:5, cls:'attacker', types:['slash','blunt'], elements:[], img:'KikoruShinomiya-EV.png' },
+        { id:'soshiro-hoshina-hssst', name:'Soshiro Hoshina', variant:'Hoshina-Style Sword-Slay Technique', stars:5, cls:'attacker', types:['slash'], elements:[], img:'SoshiroHoshina-HSSST.png' },
+        { id:'soshiro-hoshina-uf', name:'Soshiro Hoshina', variant:'United Front', stars:5, cls:'attacker', types:['slash'], elements:[], img:'SoshiroHoshina-UF.png' },
+        { id:'soshiro-hoshina-atp', name:'Soshiro Hoshina', variant:'Ax Technique Proficiency', stars:5, cls:'supporter', types:['slash'], elements:[], img:'SoshiroHoshina-ATP.png' },
+        { id:'soshiro-hoshina-np', name:'Soshiro Hoshina', variant:'New Possibilities', stars:5, cls:'attacker', types:['slash'], elements:['wind'], img:'SoshiroHoshina-NP.png' },
+        { id:'gen-narumi-jsc', name:'Gen Narumi', variant:'Japan\'s Strongest Combatant', stars:5, cls:'attacker', types:['slash','shot'], elements:[], img:'GenNarumi-JSC.png' },
+        { id:'gen-narumi-jss', name:'Gen Narumi', variant:'Japan\'s Strongest Santa', stars:5, cls:'attacker', types:['slash'], elements:['ice'], img:'GenNarumi-JSS.png' },
+        { id:'aoi-kaguragi-fd', name:'Aoi Kaguragi', variant:'Fruits of Diligence', stars:5, cls:'defender', types:['blunt'], elements:[], img:'AoiKaguragi-FD.png' },
+        { id:'isao-shinomiya-tuiw', name:'Isao Shinomiya', variant:'The Unbreakable Iron Wall', stars:5, cls:'defender', types:['blunt'], elements:[], img:'IsaoShinomiya-TUIW.png' },
+        { id:'isao-shinomiya-pf', name:'Isao Shinomiya', variant:'Prime Fist', stars:5, cls:'attacker', types:['blunt'], elements:[], img:'IsaoShinomiya-PF.png' },
+        { id:'rin-shinonome-ah', name:'Rin Shinonome', variant:'Aspiration and Honor', stars:5, cls:'attacker', types:['shot'], elements:[], img:'RinShinonome-AH.png' },
+        { id:'rin-shinonome-cfr', name:'Rin Shinonome', variant:'Cross-Forged Refinement', stars:5, cls:'attacker', types:['shot'], elements:['fire'], img:'RinShinonome-CFR.png' },
+        { id:'soichiro-hoshina-kowj', name:'Soichiro Hoshina', variant:'Keystone of Western Japan', stars:5, cls:'supporter', types:['shot','slash'], elements:[], img:'SoichiroHoshina-KOWJ.png' },
+        { id:'chester-tar', name:'Chester Lochburn', variant:'The All-Rounder', stars:5, cls:'supporter', types:['shot'], elements:[], img:'Chester-TAR.png' },
         { id:'hakua-igarashi-sp', name:'Hakua Igarashi', variant:'Sincerity and Potential', stars:4, cls:'defender', types:['shot'], elements:['fire'], img:'HakuaIgarashi-SP.png' }
       ]
     },
