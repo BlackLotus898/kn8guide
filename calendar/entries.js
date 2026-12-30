@@ -13,7 +13,7 @@ const ENTRIES = [
   { id:'mina', name:'Mina Ashiro', cat:'gacha', kind:'limited', start:'2026-12-18T03:00:00Z', end:'2027-01-08T02:59:59Z', ex:'2027-01-15T02:59:59Z', icon:'MinaAshiro-HS.png', link:'characters/mina-ashiro-hs/', sub:'Helper Santa' },
   { id:'duelgacha', name:'DUEL Gacha', cat:'gacha', kind:'duel', start:'2026-12-21T03:00:00Z', end:'2027-06-08T02:59:59Z', ex:null, icon:'⚔️', link:'gameguide/duel/', sub:'Tickets only, rotating lineup' },
   { id:'free8', name:'8 Free Pulls Daily Gacha', cat:'gacha', kind:'campaign', start:'2026-12-26T03:00:00Z', end:'2027-01-18T02:59:59Z', ex:null, icon:'🎟️', link:'gameguide/gacha/', sub:'Tickets only (8-pull per ticket); tickets claimable until Jan 10 18:59 UTC' },
-  { id:'newgacha', name:'New Gachas (details TBA)', cat:'gacha', kind:'new', start:'2026-12-31T15:00:00Z', end:null, icon:'🎟️', link:'banners/', sub:'Announced in the Dec 30 data update preview; no details yet' },
+  { id:'newgacha', name:'Aoi Kaguragi & Haruichi Izumo', cat:'gacha', kind:'new', start:'2026-12-31T15:00:00Z', end:null, icon:'🧬', link:'banners/', sub:'The Emerald Light Kaiju No. 8 — new character, coming Jan 1. Other new gachas also start with the data update; details TBA.' },
   // Events
   { id:'duel0', name:'DUEL Season 0', cat:'event', kind:'duel', start:'2026-12-21T03:00:00Z', end:'2027-01-03T14:59:59Z', ex:'2027-01-04T14:59:59Z', icon:'⚔️', link:'gameguide/duel/', sub:'Rewards claimable until Jan 4' },
   { id:'santa1', name:'Santa CLOZER, Deploy! Part 1', cat:'event', kind:'event', start:'2026-12-01T03:00:00Z', end:null, icon:'🎄', link:'gameguide/events/' },
