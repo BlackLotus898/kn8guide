@@ -1,6 +1,19 @@
 {
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-30",
   "announcements": [
+    {
+      "id": "2026-12-30-official-1004740-data-update-event-preview",
+      "date": "2026-12-30",
+      "type": "game",
+      "title": "Data Update & Event Preview",
+      "summary": "Thank you for playing KAIJU NO. 8 THE GAME. A data update is scheduled for the following time: 2026-12-31T15:00:00Z This data update includes the following content: Year-End and New Year Customer Support Inquiries submitted between December 30 (Wed) and January 3 (Sun) may take l",
+      "link": "https://info.kj8-thegame.com/news/1004740?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004740?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "image": "https://asset.kj8-thegame.com/info/production/content/1004740/bccfc5d435778789a6d694a6aef6cf8d.jpg?Expires=1798691268&Signature=LKEXUB~NB2lVKnLgr9eQvvKSMmpiAvC~A8dy0phHNwIwkOVBPNIj7ILOxW-klCAAkHdbA2CA4~GsN53LTsUeVfoifE9AYor61gaQWs3ht~IuRv-lUWR-1zpJvJQFF9SKrqh17pRkyWCH8C876fxsoYJ81YIY~hK0Hk1E6Op7qaR~KzkuYvf63jrK5xLWz3Ay8mGFAodRi1oxwPy018cHqWtwQ0Xod~pAyG81dcEtYruGDAHGTiI0-F~5kF3aZhWYWhpH9MmeGgY-hfoDU7cGLH8dFT-nA7vF5eD5WA3EW-xArlp-nzKGhxFuDr5RsSKA-~JGRlFSSAbxcLhrrCwgyA__&Key-Pair-Id=K22LOBLWI3HWJQ",
+      "category": "update"
+    },
     {
       "id": "2026-12-26-official-1004730-8-free-pulls-daily-gacha-now-available",
       "date": "2026-12-26",
