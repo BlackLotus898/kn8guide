@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "announcements": [
     {
       "id": "2026-12-31-official-1004710-mop-up-operation-now-available",
@@ -109,6 +109,30 @@
       "autoAdded": true,
       "image": "https://asset.kj8-thegame.com/info/production/content/1004770/1f444e7a168e0715a5f4dc0183b54b22.jpg?Expires=1798844419&Signature=goagvKqwboy0b8Ffvm3slezxvqZ~M2usTqhl3D88PrU3MhrNfNwnDE03vrjsWiPDYaxViOs217IFE5lzDiIcmcsk3m4Qkkag3kzh5WjUvbTb2qgm-3BxW7Uzyvv9PMmwQeVkpdHfsGLxPxbfrp8dYOOv-YiacXmlDUXatxpNdijMukkStqe2E1lHiKhddLR0EivHyH40iUdDAOY6sPEyg72Yqi9HG9JW7s4mxa4wv9JloP10GCx3iY2EIRZfp3rl~FTojX75vHgNYEy8~2sXT32-nMsErZd2Ts0Djv6roF1mps9Ugkvo9JlOvYZ5c20xCTHXAb-C6ka0bw7er5vFRw__&Key-Pair-Id=K22LOBLWI3HWJQ",
       "category": "event"
+    },
+    {
+      "id": "2026-12-31-official-1004832-regarding-currently-confirmed-issues",
+      "date": "2026-12-31",
+      "type": "game",
+      "title": "Regarding Currently Confirmed Issues",
+      "summary": "This content is currently being translated We will update it as soon as the translation is finished. Thank you for your patience and understanding. いつも『怪獣８号 THE GAME』をプレイいただき、ありがとうございます。 現在、防衛隊パスのシーズンミッションが達成状態にならない不具合を確認しております。 ■対象ミッション ・メインストーリー第二部3章をクリアする ・メインストーリー第二部3章イベントHAR",
+      "link": "https://info.kj8-thegame.com/news/1004832?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004832?language=en",
+      "source": "official",
+      "autoAdded": true
+    },
+    {
+      "id": "2026-12-31-official-1004760-limited-aoi-kaguragi-haruichi-izumo-pickup-gacha-n",
+      "date": "2026-12-31",
+      "type": "game",
+      "title": "[Limited] Aoi Kaguragi & Haruichi Izumo Pickup Gacha Now Available!",
+      "summary": "Availability Period Gacha Availability Period 2026-12-31T15:00:00Z - 2027-01-20T02:59:59Z Pickup Character Exchange Period 2026-12-31T15:00:00Z - 2027-01-27T02:59:59Z Pickup Gacha Overview Pickup Content This Pickup Gacha features the following character ! ■ New ★5 Character [The",
+      "link": "https://info.kj8-thegame.com/news/1004760?language=en",
+      "sourceLink": "https://info.kj8-thegame.com/news/1004760?language=en",
+      "source": "official",
+      "autoAdded": true,
+      "image": "https://asset.kj8-thegame.com/info/production/content/1004760/142598eef47a5d5232620136f99af78e.jpg?Expires=1798865554&Signature=LGgP2D1V~s~SQkMtcmz2LJfdNpWt~ZkbV3U54vzUug9cqGdqVem~sEU6GWCwSjmV1md2gi3iwMEjDa0JWqjYiH7ZrXSPyFxM~dGtx75BOceRY9Ni7ySJKNam1hhqFOmM8~lKF9yFSLZaAl8KxRCQeyncZDmCi-EiFAaqEFL4DplyyTu91GMXxYqfmR4E0BFN7Q-Ddm30AmZWRCjWLzKIhUW3BO07JQVfGhQhrdNnzOqw-5VyMuYTCmyiKu00eJIO4AlTtH3Go0hmd0PTXTf2pB4tXYmY9BGYpcZ82QKvXbiuAGM5mwKX8gYAtXmI1N7Ljf0H4dsqOmNJKLvhvSxXyA__&Key-Pair-Id=K22LOBLWI3HWJQ",
+      "category": "gacha"
     },
     {
       "id": "2026-12-30-official-1004740-data-update-event-preview",
