@@ -179,6 +179,56 @@
 
   <div class="banner-grid">
 
+    <!-- ── Aoi Kaguragi & Haruichi Izumo (The Emerald Light Kaiju No. 8) ── -->
+    <div class="banner-card active">
+      <div class="banner-status active">LIVE NOW</div>
+      <div class="banner-photo">
+        <img src="../Kn8 Characters/AoiKaguragi-TELKN8.png" alt="Aoi Kaguragi &amp; Haruichi Izumo (The Emerald Light Kaiju No. 8)">
+      </div>
+      <div class="banner-info">
+        <div class="banner-type">Pickup Gacha — Limited</div>
+        <div class="banner-name">Aoi Kaguragi &amp; Haruichi Izumo<br><span class="banner-variant">The Emerald Light Kaiju No. 8</span></div>
+        <div class="banner-dates">
+          <div>BANNER: <span>Jan 1 – Jan 20, 2027</span></div>
+          <div>MEDAL EXCHANGE: <span>Jan 1 – Jan 27, 2027</span></div>
+        </div>
+        <div class="banner-weapon">⭐ <strong>Cannot equip weapons</strong></div>
+        <div class="banner-tags">
+          <span class="tag tag-defender">Defender</span>
+          <span class="tag tag-blunt">Blunt</span>
+          <span class="tag tag-wind">Wind</span>
+          <span class="tag tag-limited">Limited</span>
+        </div>
+        <a href="../characters/aoi-kaguragi-telkn8/" class="banner-link">View Character →</a>
+      </div>
+    </div>
+
+    <!-- ── Paid-Only ★5 Guaranteed Gacha ── -->
+    <div class="banner-card active">
+      <div class="banner-status active">LIVE NOW</div>
+      <div class="banner-photo">
+        <div class="banner-collage">
+          <img src="../Kn8 Characters/RenoIchikawa-TCU.png" alt="">
+          <img src="../Kn8 Characters/KN8-SV.png" alt="">
+          <img src="../Kn8 Characters/HikariShinomiya-TV.png" alt="">
+          <img src="../Kn8 Characters/MinaAshiro-DS.png" alt="">
+          <img src="../Kn8 Characters/RinShinonome-CFR.png" alt="">
+        </div>
+      </div>
+      <div class="banner-info">
+        <div class="banner-type">Gacha — Paid-Only</div>
+        <div class="banner-name">Paid-Only ★5 Guaranteed Gacha<br><span class="banner-variant">New Year · 21 ★5 characters</span></div>
+        <div class="banner-dates">
+          <div>GACHA: <span>Jan 1 – Jan 11, 2027</span></div>
+          <div>LIMIT: <span>2 pulls total (10-pull, Paid Dimensional Crystals only)</span></div>
+        </div>
+        <div class="banner-tags">
+          <span class="tag tag-limited">★5 guaranteed</span>
+        </div>
+        <button type="button" class="banner-link" data-pool="paid-guaranteed">View Characters (21) →</button>
+      </div>
+    </div>
+
     <!-- ── 8 Free Pulls Daily Gacha ── -->
     <div class="banner-card active">
       <div class="banner-status active">LIVE NOW</div>
@@ -242,22 +292,7 @@
 
   <div class="banner-grid">
 
-    <!-- ── Aoi Kaguragi & Haruichi Izumo (The Emerald Light Kaiju No. 8) ── -->
-    <div class="banner-card upcoming">
-      <div class="banner-status upcoming">COMING JAN 1</div>
-      <div class="banner-photo">
-        <img src="emerald-light-kn8.jpg" alt="The Emerald Light Kaiju No. 8 — Aoi Kaguragi &amp; Haruichi Izumo">
-      </div>
-      <div class="banner-info">
-        <div class="banner-type">New Character</div>
-        <div class="banner-name">Aoi Kaguragi &amp; Haruichi Izumo<br><span class="banner-variant">The Emerald Light Kaiju No. 8</span></div>
-        <div class="banner-dates">
-          <div>BANNER: <span>Starts Jan 1, 2027 (end date TBA)</span></div>
-          <div>MEDAL EXCHANGE: <span>TBA</span></div>
-        </div>
-      </div>
-    </div>
-
+    <p style="color:var(--muted);">No upcoming banners announced yet.</p>
 
     <!-- ── END UPCOMING BANNERS ── -->
 
@@ -1092,6 +1127,33 @@
   // ── Multi-character banners: add an entry here, then give the banner card a button with data-pool="<key>".
   // Characters use the same fields as the roster. limitedTime:true shows a LIMITED TIME badge.
   const BANNER_POOLS = {
+    'paid-guaranteed': {
+      title: 'Paid-Only ★5 Guaranteed Gacha',
+      sub: '// 21 ★5 CHARACTERS — A ★5 CHARACTER IS GUARANTEED ON THE 10TH SLOT — CLICK A CHARACTER TO OPEN THEIR PAGE',
+      chars: [
+        { id:'reno-ichikawa-tcu', name:'Reno Ichikawa', variant:'The Compatible User', stars:5, cls:'attacker', types:['shot'], elements:['ice'], img:'RenoIchikawa-TCU.png' },
+        { id:'soshiro-hoshina-uf', name:'Soshiro Hoshina', variant:'United Front', stars:5, cls:'attacker', types:['slash'], elements:[], img:'SoshiroHoshina-UF.png' },
+        { id:'gen-narumi-fs', name:'Gen Narumi', variant:'Future Sight', stars:5, cls:'attacker', types:['slash','shot'], elements:[], img:'GenNarumi-FS.png' },
+        { id:'kikoru-shinomiya-tiw', name:'Kikoru Shinomiya', variant:'The Inherited Will', stars:5, cls:'attacker', types:['blunt'], elements:[], img:'KikoruShinomiya-TIW.png' },
+        { id:'mina-ashiro-sc', name:'Mina Ashiro', variant:'Superb Combination', stars:5, cls:'attacker', types:['shot'], elements:[], img:'MinaAshiro-SC.png' },
+        { id:'isao-shinomiya-pf', name:'Isao Shinomiya', variant:'Prime Fist', stars:5, cls:'attacker', types:['blunt'], elements:[], img:'IsaoShinomiya-PF.png' },
+        { id:'hikari-shinomiya-tv', name:'Hikari Shinomiya', variant:'The Valkyrie', stars:5, cls:'attacker', types:['slash'], elements:['wind'], img:'HikariShinomiya-TV.png' },
+        { id:'gen-narumi-jss', name:'Gen Narumi', variant:'Japan\'s Strongest Santa', stars:5, cls:'attacker', types:['slash'], elements:['ice'], img:'GenNarumi-JSS.png' },
+        { id:'akari-minase-fc', name:'Akari Minase', variant:'Festive Christmas', stars:5, cls:'attacker', types:['shot'], elements:['fire'], img:'AkariMinase-FC.png' },
+        { id:'wang-meixing-nwc', name:'Wang Meixing', variant:'Negotiator of Wit and Charm', stars:5, cls:'supporter', types:['shot'], elements:['lightning'], img:'WangMeixing-NWC.png' },
+        { id:'kn8-sv', name:'Kaiju No. 8', variant:'Scorching Variant', stars:5, cls:'attacker', types:['blunt'], elements:['fire'], img:'KN8-SV.png' },
+        { id:'sagan-shinomiya-ol', name:'Sagan Shinomiya', variant:'Over Limit', stars:5, cls:'attacker', types:['slash'], elements:['fire'], img:'SaganShinomiya-OL.png' },
+        { id:'soshiro-hoshina-np', name:'Soshiro Hoshina', variant:'New Possibilities', stars:5, cls:'attacker', types:['slash'], elements:['wind'], img:'SoshiroHoshina-NP.png' },
+        { id:'suited-uc', name:'Suited', variant:'Unbridled Curiosity', stars:5, cls:'attacker', types:['blunt'], elements:[], img:'Suited-UC.png' },
+        { id:'zoee-wanderfalke-twu', name:'Zoee Wanderfalke', variant:'The Weapon Unsealed', stars:5, cls:'attacker', types:['shot','slash'], elements:[], img:'ZoeeWanderfalke-TWU.png' },
+        { id:'rin-shinonome-cfr', name:'Rin Shinonome', variant:'Cross-Forged Refinement', stars:5, cls:'attacker', types:['shot'], elements:['fire'], img:'RinShinonome-CFR.png' },
+        { id:'mina-ashiro-ds', name:'Mina Ashiro', variant:'Dazzling Splash', stars:5, cls:'attacker', types:['shot'], elements:['water'], img:'MinaAshiro-DS.png' },
+        { id:'kn8-sfkd', name:'Kaiju No. 8', variant:'Strike from the Kaiju Dimension', stars:5, cls:'attacker', types:['blunt'], elements:['lightning'], img:'KN8-SFKD.png' },
+        { id:'kikoru-shinomiya-tvs', name:'Kikoru Shinomiya', variant:'The Valkyrie\'s Successor', stars:5, cls:'attacker', types:['slash'], elements:['wind'], img:'KikoruShinomiya-TVS.png' },
+        { id:'iharu-furuhashi-fft', name:'Iharu Furuhashi', variant:'Flash-Fierce Talent', stars:5, cls:'attacker', types:['shot'], elements:['lightning'], img:'IharuFuruhashi-FFT.png' },
+        { id:'gen-narumi-ttv', name:'Gen Narumi', variant:'The Trending Vampire', stars:5, cls:'attacker', types:['slash'], elements:['fire'], img:'GenNarumi-TTV.png' }
+      ]
+    },
     'free-pulls-8': {
       title: '8 Free Pulls Daily Gacha',
       sub: '// FEATURED ★5 CHARACTERS (+1 ★4) — CLICK A CHARACTER TO OPEN THEIR PAGE',
