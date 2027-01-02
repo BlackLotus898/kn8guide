@@ -308,13 +308,15 @@ function applyFilter() {
     const stars = card.dataset.stars;
     const isOwned = owned.has(id);
 
-    const hasWeapon = weaponOwned.has(id);
+    const charData = characters.find(x => x.id === id);
+    const canEquip = !!(charData && charData.bestWeapon);   // characters that cannot equip weapons are excluded from weapon filters
+    const hasWeapon = canEquip && weaponOwned.has(id);
 
     let show = true;
     if (currentFilter === 'owned') show = isOwned;
     else if (currentFilter === 'missing') show = !isOwned;
     else if (currentFilter === 'has-weapon') show = hasWeapon;
-    else if (currentFilter === 'missing-weapon') show = !hasWeapon;
+    else if (currentFilter === 'missing-weapon') show = canEquip && !hasWeapon;
     else if (currentFilter === '5') show = stars === '5';
     else if (currentFilter === '4') show = stars === '4';
 
